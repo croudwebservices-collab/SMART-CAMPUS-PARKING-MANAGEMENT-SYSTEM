@@ -1,0 +1,520 @@
+/* PURPOSE: Role dashboard components and responsive charts/cards. Loaded only by core/dashboard.html after workspace.css. */
+/* Role-specific dashboards; all chart values come from application data. */
+/* Dashboard-specific theme variables; values are visually shared across all roles. */
+.dashboard-page{--dash-ink:#20213a;--dash-muted:#737381;--dash-line:#e5e5eb;--dash-green:#24266c;--dash-lime:#aeb0eb}
+
+.dashboard-page h1,.dashboard-page h2,.dashboard-page h3{color:var(--dash-ink)}
+
+.dash-heading{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:28px}
+.dash-kicker{display:flex;align-items:center;gap:7px;font-size:11px;color:#686985;font-weight:650;letter-spacing:1.65px;margin-bottom:9px}
+.dash-kicker>span{width:6px;height:6px;background:#7476aa;border-radius:50%}
+.dash-heading h1{font-size:32px;line-height:1.2;font-weight:650;letter-spacing:-1.25px;margin:0 0 9px}
+.dash-heading p{font-size:13px;color:var(--dash-muted);margin:0}
+.dash-heading-actions{display:flex;gap:10px}
+.dashboard-page .btn{font-size:13px;padding:12px 17px;min-height:43px}
+.dash-secondary{color:#494a66;border:1px solid #d7d7e1;background:#fff}
+.dash-secondary:hover{background:#ededf5;border-color:#a9aabe}
+
+/* Dashboard metric-card grid. */
+.dash-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.dash-stat{background:#fff;border:1px solid var(--dash-line);border-radius:13px;padding:20px 21px 17px;min-width:0}
+.stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stat-top>span:first-child{color:#737382;font-size:13px;font-weight:500}
+.stat-symbol{display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;border-radius:10px;color:#595b8c;background:#e4e5f3;flex-shrink:0}
+.stat-symbol .icon{width:19px;height:19px}
+.stat-symbol.sage{color:#585982;background:#e6e6f4}
+.stat-symbol.blue{color:#578699;background:#edf4f7}
+.stat-symbol.amber{color:#bd9657;background:#fcf5e6}
+.stat-symbol.rose{color:#ad7a6f;background:#f9efeb}
+.dash-stat>strong{display:block;font-size:36px;line-height:1.25;font-weight:650;letter-spacing:-1.5px;margin:10px 0 18px}
+.dash-stat>strong>small{font-size:13px;font-weight:400;letter-spacing:0;margin-left:8px;color:#b4b5d6}
+.stat-bottom{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:#828291;padding-top:12px;border-top:1px solid #ececf1}
+.stat-bottom>span:not(.stat-live){font-size:8px;letter-spacing:.7px;color:#85869e}
+.stat-bottom .icon{width:14px;height:14px}
+.stat-featured{background:#25275b;border-color:#25275b;color:#fff}
+.stat-featured .stat-top>span:first-child{color:#c8c9e1}
+.stat-featured .stat-symbol{color:#aeb0e9;background:#ffffff0c}
+.stat-featured .stat-bottom{color:#b7b8d8;border-color:#ffffff15}
+.stat-live{display:flex;align-items:center;gap:6px}
+.stat-live i{width:5px;height:5px;border-radius:50%;background:#aaaced}
+
+.dash-card{background:#fff;border:1px solid var(--dash-line);border-radius:13px;min-width:0;overflow:hidden}
+.dash-card-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:23px 24px 0;margin-bottom:23px}
+.dash-card-head h2{font-size:17px;font-weight:650;letter-spacing:-.25px;margin:0}
+.dash-card-head p{color:#868693;font-size:12px;margin:6px 0 0}
+.card-link{display:inline-flex;align-items:center;gap:8px;color:#4a4b75;font-size:12px;font-weight:600;white-space:nowrap}
+.card-link .icon{width:15px;height:15px}
+.small-icon{width:30px;height:30px;border:1px solid #e0e0eb;border-radius:8px;color:#666790;display:grid;place-items:center}
+.small-icon .icon{width:15px;height:15px}
+.date-chip{display:inline-flex;align-items:center;gap:7px;background:#f6f6fa;border:1px solid #e0e0eb;color:#6a6b82;padding:8px 10px;border-radius:6px;font-size:11px;white-space:nowrap}
+.date-chip .icon{width:13px;height:13px}
+
+/* Administrator chart and occupancy panels. */
+.admin-analytics{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:22px;margin-bottom:24px}
+.chart-summary{display:flex;align-items:center;gap:11px;padding:0 26px}
+.chart-summary>strong{font-size:32px;line-height:1;font-weight:650;letter-spacing:-1px}
+.chart-summary>span{font-size:11px;color:#878899;line-height:1.5}
+.chart-key{display:flex;align-items:center;gap:6px;margin-left:auto;font-size:11px;color:#76778c}
+.chart-key i{width:7px;height:7px;background:#676997;border-radius:2px}
+.week-chart{display:flex;height:190px;gap:20px;position:relative;margin:25px 30px 20px}
+.chart-grid{position:absolute;top:0;left:0;right:0;bottom:26px;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none}
+.chart-grid i{border-bottom:1px dashed #e4e4ec;width:100%}
+.chart-day{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative}
+.chart-column{height:164px;width:100%;display:flex;align-items:flex-end;justify-content:center;padding-top:21px}
+.chart-bar{height:var(--bar-height);min-height:2px;width:100%;max-width:39px;background:#dbdced;border-radius:5px 5px 0 0;position:relative;border:1px solid #d0d1e5;border-bottom:0}
+.chart-bar span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:#6b6c91}
+.chart-day:nth-child(odd) .chart-bar{background:#babbdc;border-color:#b2b3d5}
+.chart-day.chart-today .chart-bar{background:#32346b;border-color:#32346b}
+.chart-today .chart-bar span{color:#32346b;font-weight:700}
+.chart-day-label{height:26px;padding-top:11px;font-size:11px;color:#84859b}
+.chart-today .chart-day-label{color:#36375f;font-weight:650}
+.chart-empty-note{font-size:12px;color:#75768d;margin:0 26px 20px}
+
+.occupancy-ring{width:168px;height:168px;margin:18px auto 24px;border-radius:50%;background:conic-gradient(#2e3069 0% var(--occupied-stop),#e6be78 var(--occupied-stop) var(--reserved-stop),#bdbee9 var(--reserved-stop) 100%);padding:15px;transform:rotate(-90deg)}
+.occupancy-ring.ring-empty{background:#e8e8f1}
+.occupancy-ring>div{height:100%;background:white;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;transform:rotate(90deg)}
+.occupancy-ring strong{font-size:34px;font-weight:650;letter-spacing:-1.5px}
+.occupancy-ring strong small{font-size:19px;letter-spacing:0}
+.occupancy-ring>div>span{color:#80819a;font-size:11px;margin-top:1px}
+.occupancy-legend{display:flex;justify-content:center;gap:25px;margin:0 20px 25px}
+.occupancy-legend>div{text-align:center}
+.occupancy-legend span{display:flex;align-items:center;gap:5px;font-size:11px;color:#797a91}
+.occupancy-legend strong{display:block;font-size:18px;margin-top:7px;font-weight:600}
+.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.legend-dot.available{background:#9698d8}
+.legend-dot.occupied{background:#363872}
+.legend-dot.reserved{background:#dfb66d}
+
+.admin-details{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:22px;margin-bottom:24px;align-items:start}
+.dash-table-wrap{padding:0 14px 10px}
+.dash-table thead th{font-size:11px;padding:12px 11px;background:#f4f4f9;color:#72738d;border:0}
+.dash-table td{font-size:12px;color:#565771;padding:15px 11px}
+.dash-table small{display:block;color:#808197;font-size:11px;margin-top:4px}
+.table-person{display:flex;align-items:center;gap:10px}
+.person-monogram{width:33px;height:33px;border-radius:10px;background:#e9e9f3;color:#6c6d97;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0}
+.person-monogram .icon{width:18px;height:18px}
+.table-person strong{display:block;font-size:12px;font-weight:600;color:#404160}
+.table-slot{font-size:12px;font-weight:600}
+.booking-state{display:inline-flex;align-items:center;gap:5px;border-radius:5px;padding:5px 7px;font-size:10px;font-weight:550;white-space:nowrap}
+.booking-state i{width:4px;height:4px;border-radius:50%;background:currentColor}
+.state-BOOKED{color:#a8853d;background:#fdf6e6}
+.state-ACTIVE{color:#505282;background:#eaeaf5}
+.state-COMPLETED{color:#62899a;background:#edf5f8}
+.state-CANCELLED{color:#b27d72;background:#faefec}
+.table-detail-link{display:inline-flex;align-items:center;gap:5px;color:#686989;font-size:11px}
+.table-detail-link .icon{width:13px;height:13px}
+
+.zone-list{padding:0 24px 5px;max-height:305px;overflow-y:auto}
+.zone-row{padding:0 0 21px;margin-bottom:5px}
+.zone-row-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}
+.zone-name{display:flex;align-items:center;gap:10px;min-width:0}
+.zone-symbol{width:33px;height:33px;background:#e9e9f5;border:1px solid #dfe0ee;border-radius:8px;color:#6c6ea5;display:grid;place-items:center;flex-shrink:0}
+.zone-symbol .icon{width:16px;height:16px}
+.zone-name strong{font-size:13px;font-weight:600;display:block;overflow-wrap:anywhere}
+.zone-name small{font-size:11px;display:block;color:#82839b;margin-top:3px}
+.zone-availability{white-space:nowrap;font-size:11px;color:#80819c}
+.zone-availability strong{color:#484a80;font-size:13px;font-weight:600}
+.zone-progress{height:5px;background:#dcddf0;border-radius:10px;overflow:hidden}
+.zone-progress span{display:block;height:100%;background:#6769a1;border-radius:10px}
+.zone-footer-link{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#565885;border-top:1px solid #e5e5f0;background:#f9f9fd;padding:16px 24px}
+.zone-footer-link .icon{width:14px;height:14px}
+
+.admin-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.management-tile{display:flex;align-items:center;gap:12px;padding:20px;border:1px solid var(--dash-line);border-radius:11px;background:#fff}
+.management-tile strong{display:block;font-size:13px;color:#393a60;font-weight:600}
+.management-tile small{display:block;margin-top:5px;color:#767796;font-size:11px;line-height:1.5}
+.management-tile>.icon{width:15px;height:15px;margin-left:auto;color:#676999}
+
+.dashboard-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:38px 22px;min-height:160px}
+.dashboard-empty>.icon{width:30px;height:30px;color:#999ac2;margin-bottom:16px}
+.dashboard-empty strong{font-size:14px;font-weight:600}
+.dashboard-empty p{color:#7a7b96;font-size:13px;line-height:1.8;max-width:320px;margin:9px 0 12px}
+.dashboard-empty a{font-size:13px}
+.empty-round{display:grid;place-items:center;width:45px;height:45px;background:#e4e5f4;color:#6365a6;border-radius:50%;margin-bottom:15px}
+.notice-strip{margin-top:24px;display:grid;gap:12px}
+.notice-strip article{display:flex;align-items:flex-start;gap:12px;padding:18px;border:1px solid #cdcee8;background:#e6e7f5;border-radius:10px}
+.notice-mark{display:grid;place-items:center;background:#cacbeb;color:#4b4d88;border-radius:50%;width:20px;height:20px;font-size:13px;flex-shrink:0}
+.notice-strip strong{font-size:13px}
+.notice-strip p{font-size:13px;margin:5px 0 0;color:#68698a}
+.dashboard-updated{display:flex;justify-content:space-between;gap:15px;color:#757694;font-size:11px;margin-top:25px}
+.dashboard-updated a{color:#565887}
+
+/* Staff operations */
+.staff-action-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.staff-action{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #dbdbe8;border-radius:11px;padding:23px 20px}
+.action-number{color:#8081a6;font-size:12px;border-right:1px solid #dcdcea;padding-right:13px}
+.staff-action strong{display:block;font-size:14px;color:#2c2d58;font-weight:600}
+.staff-action small{display:block;font-size:11px;color:#707194;margin-top:6px}
+.staff-action>.icon{width:16px;height:16px;color:#6a6ca0;margin-left:auto}
+.primary-action{background:#dbdcf1;border-color:#cecfea}
+.primary-action .action-number{color:#505292;border-color:#b8b9dd}
+
+/* Staff arrival queue and quick gate action columns. */
+.staff-workgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:stretch;margin-bottom:24px}
+.arrival-list{padding:0 23px}
+.arrival-item{display:flex;gap:13px;align-items:center;padding:17px 0;border-bottom:1px solid #e7e7f1}
+.arrival-item:last-child{border-bottom:0}
+.arrival-time{width:46px;flex-shrink:0}
+.arrival-time strong{display:block;font-size:13px;color:#494a74}
+.arrival-time small{display:block;color:#73749d;font-size:10px;margin-top:4px}
+.arrival-person{min-width:0;flex:1}
+.arrival-person strong{display:block;font-size:13px;color:#393a60;font-weight:600}
+.arrival-person small{display:block;font-size:11px;color:#7b7ca2;margin-top:4px;overflow-wrap:anywhere}
+.arrival-open{width:25px;height:30px;color:#71729b;display:grid;place-items:center}
+.arrival-open .icon{width:15px;height:15px}
+
+.quick-gate-card{background:#21224e;border:1px solid #21224e;border-radius:13px;padding:27px;color:#fff}
+.quick-gate-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px}
+.gate-symbol{width:42px;height:42px;border:1px solid #7a9c6650;border-radius:11px;display:grid;place-items:center;color:#acaee4;background:#ffffff05}
+.desk-tag{font-size:10px;letter-spacing:1.6px;color:#a3a5d2}
+.quick-gate-card h2{color:#fff;font-size:23px;line-height:1.2;font-weight:550;letter-spacing:-.5px;margin:0 0 11px}
+.quick-gate-card>p{color:#a6a7cf;font-size:13px;margin-bottom:24px}
+.quick-gate-card label{color:#c6c7e6;font-size:12px}
+.quick-gate-card .form-control{border:1px solid #74936370;background:#ffffff08;color:#e8e9f8;padding:13px;font-size:13px;letter-spacing:.5px}
+.quick-gate-card .form-control::placeholder{color:#9293be;font-size:13px}
+.quick-gate-card .form-control:focus{border-color:#a4a6de;box-shadow:0 0 0 3px #c7dea420}
+.quick-gate-card .btn{width:100%;justify-content:space-between;margin-top:13px}
+.gate-entry{color:#2d2e52;background:#b2b4ea;border:1px solid #b2b4ea}
+.gate-entry:hover{color:#171836;background:#c3c4f0}
+.gate-exit{color:#c3c4e5;background:transparent;border:1px solid #6a8e5980}
+.gate-exit:hover{background:#ffffff08;color:#fff}
+.gate-help{display:flex;align-items:flex-start;gap:7px;color:#9a9bc6;font-size:10px;line-height:1.6;margin-top:19px}
+.gate-help .icon{width:12px;height:12px;margin-top:1px}
+
+.staff-bottom-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.staff-zone-map{padding:0 24px 4px;max-height:330px;overflow:auto}
+.staff-zone{margin-bottom:21px}
+.staff-zone-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}
+.staff-zone-label strong{font-size:13px;font-weight:600}
+.staff-zone-label>span{color:#636596;font-size:11px}
+.mini-slot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(48px,1fr));gap:8px}
+.mini-slot{display:grid;place-items:center;height:42px;border-radius:6px;border:1px dashed #bdbeda;font-size:12px;font-weight:550}
+.mini-AVAILABLE{color:#545691;background:#e8e9f7;border-color:#babbdd}
+.mini-OCCUPIED{color:#454773;background:#e2e2ed;border-color:#acadc8}
+.mini-RESERVED{color:#b29253;background:#fff6e2;border-color:#e5d2a8}
+.mini-AVAILABLE:hover{background:#cbcced;border-style:solid}
+.map-legend{display:flex;align-items:center;gap:18px;padding:17px 24px;background:#f9f9fd;border-top:1px solid #e8e8f2}
+.map-legend>span{display:flex;align-items:center;gap:6px;font-size:11px;color:#7677a0}
+.gate-activity{padding:0 24px 10px}
+.gate-event{display:flex;align-items:center;gap:11px;padding:17px 0;border-bottom:1px solid #e5e5f2}
+.gate-event:last-child{border:0}
+.activity-symbol{width:30px;height:30px;border-radius:50%;background:#e7e7f5;color:#6f71a9;display:grid;place-items:center;flex-shrink:0}
+.activity-symbol .icon{width:14px;height:14px}
+.gate-event strong{display:block;font-size:13px;font-weight:600}
+.gate-event small{display:block;font-size:11px;color:#7374a0;margin-top:5px}
+.gate-event time{font-size:10px;color:#8384a5;margin-left:auto;text-align:right}
+
+/* Customer booking workspace */
+/* Customer search and upcoming-booking columns. */
+.customer-top-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px}
+.parking-search-card{background:#21234f;border:1px solid #21234f;color:#fff;border-radius:16px;padding:30px 33px 23px;position:relative;overflow:hidden}
+.parking-search-card:after{content:"";width:240px;height:240px;border:1px solid #91ac7420;border-radius:50%;position:absolute;right:-100px;top:-85px;box-shadow:0 0 0 35px #a4bf7c05,0 0 0 70px #a4bf7c04;pointer-events:none}
+.search-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.customer-eyebrow{color:#a5a7d5;font-size:10px;letter-spacing:1.9px;font-weight:500}
+.customer-eyebrow .live-dot{background:#a3a5df}
+.search-parking-sign{width:32px;height:35px;display:grid;place-items:center;color:#b8baea;border:1px solid #c6dca750;font-weight:600;font-size:23px;border-radius:7px}
+.parking-search-card h2{font-size:33px;line-height:1.12;letter-spacing:-.9px;font-weight:500;color:#ededfa;margin:0 0 13px}
+.parking-search-card>p{color:#a2a3ce;font-size:13px;margin-bottom:23px}
+.dashboard-search{background:#fff;border-radius:10px;padding:17px;position:relative;z-index:1}
+.search-field label{display:block;color:#75769c;font-size:11px;font-weight:500;margin:0 0 5px}
+.search-field input{width:100%;min-width:0;background:#fff;border:0;color:#32345f;font-size:13px;padding:0;height:25px;font-weight:500}
+.search-field input:focus{outline:2px solid #9ea0d7;outline-offset:3px}
+.dashboard-search>.search-field{border-bottom:1px solid #dddeee;padding-bottom:12px}
+.search-time-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:13px 0}
+.search-time-row>.search-field+ .search-field{border-left:1px solid #dadbed;padding-left:16px}
+.find-parking-button{display:flex;justify-content:space-between;width:100%;border:1px solid #b8bae9;background:#b8bae9;color:#292b58;margin-top:2px}
+.find-parking-button:hover{color:#16173b;background:#a4a6e0;border-color:#a4a6e0}
+.search-card-foot{display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;color:#9fa1d0;margin-top:18px}
+.search-card-foot .icon{width:14px;height:14px}
+
+.next-booking-card{background:#fff;border:1px solid #dadae8;border-radius:16px;overflow:hidden}
+.next-booking-card .dash-card-head{padding:26px 28px 0;margin-bottom:24px}
+.next-booking-card .dash-kicker{font-size:10px;margin-bottom:8px;letter-spacing:1.7px;color:#7072a0}
+.next-booking-card .dash-card-head h2{font-size:20px}
+.next-booking-icon{width:38px;height:42px;background:#e7e8f6;border-radius:9px;color:#7b7db1;display:grid;place-items:center}
+.next-booking-location{display:flex;align-items:center;gap:10px;margin:0 28px}
+.location-pin{width:32px;height:32px;background:#e6e7f5;color:#7375b2;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+.location-pin .icon{width:15px;height:15px}
+.next-booking-location strong{display:block;font-size:13px;color:#3c3e6b;font-weight:550}
+.next-booking-location small{display:block;font-size:11px;color:#7a7ba5;margin-top:3px}
+.next-booking-location .booking-state{margin-left:auto}
+.next-booking-space{text-align:center;margin:24px 28px 22px;padding:18px 10px;background:#f1f1fa;border:1px dashed #c9cae8;border-radius:10px}
+.next-booking-space>span{color:#7173a3;font-size:11px}
+.next-booking-space strong{display:block;color:#303264;font-size:41px;line-height:1.25;font-weight:550;letter-spacing:1px;margin:3px 0}
+.next-booking-space small{color:#7779aa;font-size:12px;letter-spacing:.7px}
+.pass-schedule{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:0 28px 24px}
+.pass-schedule span{display:block;font-size:8px;letter-spacing:1px;color:#797ba9}
+.pass-schedule strong{display:block;font-size:13px;font-weight:550;margin-top:7px;color:#383a6d}
+.pass-perforation{position:relative;border-top:1px dashed #cccde7}
+.pass-perforation:before,.pass-perforation:after{content:"";position:absolute;top:-9px;width:18px;height:18px;background:#f2f2f7;border:1px solid #d5d6e7;border-radius:50%}
+.pass-perforation:before{left:-10px}
+.pass-perforation:after{right:-10px}
+.pass-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:23px 28px 12px}
+.pass-actions .btn{font-size:12px;padding:10px 15px}
+.pass-reminder{text-align:center;color:#797aa3;font-size:11px;margin:0 20px 22px}
+
+.empty-pass{text-align:center;padding:15px 30px 30px}
+.empty-pass-art{width:155px;height:115px;margin:7px auto 22px;position:relative;border:1px dashed #c1c2e3;border-radius:12px;background:repeating-linear-gradient(90deg,transparent 0 49px,#d8d9ed 49px 50px),#f1f1fa;transform:rotate(-7deg)}
+.empty-pass-art>span{position:absolute;top:15px;left:18px;color:#9597cc;font-size:25px;font-weight:600}
+.empty-pass-car{display:grid;place-items:center;width:85px;height:60px;background:#cfd0ed;color:#696ba2;border-radius:10px;border:1px solid #babbe1;position:absolute;right:15px;bottom:17px}
+.empty-pass-car .icon{width:45px;height:45px;stroke-width:1.2}
+.empty-pass h3{font-size:18px;margin:0 0 12px;font-weight:550}
+.empty-pass p{color:#72739e;font-size:13px;max-width:295px;margin:0 auto 22px}
+
+.customer-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:24px 0 32px}
+.customer-stats>a{display:flex;align-items:center;gap:16px;padding:21px 24px;background:#fff;border:1px solid var(--dash-line);border-radius:12px}
+.customer-stats strong{display:block;font-size:25px;line-height:1.1;font-weight:600;color:#333563;letter-spacing:-.5px}
+.customer-stats>a>div>span{display:block;color:#6b6c96;font-size:12px;margin-top:6px}
+.customer-stats>a>.icon{width:14px;height:14px;margin-left:auto;color:#6e70a2}
+.customer-zones-section>.dash-card-head{padding:0;margin-bottom:20px}
+.customer-zone-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px}
+.customer-zone-card{background:#fff;border:1px solid var(--dash-line);border-radius:12px;padding:22px}
+.customer-zone-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:19px}
+.zone-card-icon{width:36px;height:36px;background:#e3e4f4;color:#6c6eaa;border-radius:10px;display:grid;place-items:center}
+.zone-availability-badge{display:flex;align-items:center;gap:5px;padding:5px 8px;border-radius:5px;background:#e7e8f6;color:#5f619b;font-size:10px}
+.zone-availability-badge i{width:4px;height:4px;border-radius:50%;background:currentColor}
+.zone-full{color:#b29356;background:#fbf6e8}
+.customer-zone-card h3{font-size:16px;margin:0 0 5px}
+.customer-zone-card>p{font-size:12px;color:#797aa6;margin-bottom:17px}
+.customer-zone-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:15px}
+.customer-zone-footer small{font-size:11px;color:#7879a4}
+.customer-zone-footer a{font-size:12px;color:#525490;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.customer-zone-footer .icon{width:13px;height:13px}
+.customer-history{margin-top:27px}
+.vehicle-reminder{display:flex;align-items:center;gap:16px;padding:21px 25px;background:#e4e5f3;border:1px solid #d2d3e9;border-radius:12px;margin-top:24px}
+.vehicle-reminder strong{font-size:13px;color:#393b6d;font-weight:600}
+.vehicle-reminder p{font-size:12px;color:#6c6d98;margin:5px 0 0}
+.vehicle-reminder>span:last-child{display:flex;align-items:center;gap:7px;font-size:12px;margin-left:auto;color:#494b84;white-space:nowrap}
+.vehicle-reminder>span:last-child .icon{width:14px;height:14px}
+
+.dash-card-head p,.stat-bottom,.zone-name small,.dash-table small,.arrival-person small,.gate-event small,.customer-zone-card>p,.pass-reminder,.customer-zone-footer small,.pass-schedule span{color:#6b6c81}
+
+/* Responsive layouts */
+/* Responsive/accessibility override: applies only when this media condition matches. */
+@media(min-width:1550px){.dash-heading h1{font-size:35px}
+.dash-stat{padding:23px}
+.week-chart{height:210px}
+.chart-column{height:184px}
+.occupancy-ring{width:185px;height:185px}
+}
+
+/* Responsive/accessibility override: applies only when this media condition matches. */
+@media(max-width:1250px){.dash-stats{gap:12px}
+.dash-stat{padding:17px}
+.stat-top>span:first-child{font-size:12px}
+.stat-symbol{width:32px;height:32px}
+.stat-bottom>span:not(.stat-live){display:none}
+.dash-heading-actions .dash-secondary{display:none}
+.admin-details{grid-template-columns:1fr}
+.admin-details>.dash-card:last-child .zone-list{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-height:none}
+.admin-shortcuts{gap:12px}
+.management-tile{padding:16px;gap:9px}
+.management-tile>.icon{display:none}
+.staff-action{padding:19px 14px;gap:10px}
+.staff-action small{font-size:10px}
+.staff-action strong{font-size:13px}
+.staff-action>.icon{display:none}
+.staff-workgrid{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.arrival-item{gap:9px}
+.arrival-item>.person-monogram{display:none}
+.arrival-list{padding:0 19px}
+.quick-gate-card{padding:23px}
+.customer-top-grid{gap:20px}
+.parking-search-card{padding:27px 24px 22px}
+.parking-search-card h2{font-size:30px}
+.next-booking-card .dash-card-head{padding:25px 23px 0}
+.pass-actions{padding-left:20px;padding-right:20px}
+.pass-actions .card-link{font-size:11px}
+.customer-stats>a{padding:20px;gap:12px}
+.customer-zone-footer{flex-wrap:wrap}
+}
+
+/* Responsive/accessibility override: applies only when this media condition matches. */
+@media(max-width:1000px){.admin-analytics{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:17px}
+.dash-card-head{padding:20px 19px 0;gap:10px}
+.dash-card-head h2{font-size:15px}
+.dash-card-head p{font-size:11px}
+.booking-chart-card .date-chip{display:none}
+.occupancy-legend{gap:12px}
+.occupancy-legend span{font-size:10px}
+.week-chart{gap:14px;margin-left:22px;margin-right:22px}
+.dash-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dash-stat>strong{margin:6px 0 12px}
+.stat-bottom>span:not(.stat-live){display:inline}
+.staff-workgrid{grid-template-columns:1fr}
+.quick-gate-card{padding:26px}
+.quick-gate-card>form{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.quick-gate-card label,.quick-gate-card input{grid-column:1/-1}
+.quick-gate-card .btn{grid-column:auto}
+.staff-bottom-grid{grid-template-columns:1fr}
+.customer-top-grid{grid-template-columns:1fr}
+.parking-search-card h2 br{display:none}
+.parking-search-card h2{font-size:29px}
+.dashboard-search{display:grid;grid-template-columns:1fr 1.3fr;gap:15px;padding:18px}
+.dashboard-search>.search-field{border-bottom:0;border-right:1px solid #dbdced;padding:0 14px 0 0}
+.search-time-row{padding:0}
+.find-parking-button{grid-column:1/-1}
+.next-booking-card .dash-card-head{margin-bottom:18px}
+.next-booking-space{margin-top:20px}
+.customer-stats{gap:13px}
+.customer-stats>a{padding:17px;gap:10px}
+.customer-stats>a>.icon{display:none}
+.customer-stats>a>div>span{font-size:11px}
+}
+
+/* Responsive/accessibility override: applies only when this media condition matches. */
+@media(max-width:650px){.dash-heading{align-items:flex-start;flex-wrap:wrap;gap:16px;margin-bottom:23px}
+.dash-heading h1{font-size:28px}
+.dash-heading p{font-size:13px}
+.dash-heading .btn{padding:10px 14px;min-height:39px;font-size:12px}
+.dash-kicker{font-size:10px}
+.dash-stats{gap:12px;margin-bottom:19px}
+.dash-stat{padding:15px 14px}
+.stat-top{align-items:flex-start;gap:4px}
+.stat-top>span:first-child{font-size:12px;max-width:95px}
+.stat-symbol{width:29px;height:29px;border-radius:8px}
+.stat-symbol .icon{width:16px;height:16px}
+.dash-stat>strong{font-size:31px;margin:9px 0 13px}
+.stat-bottom{font-size:10px;min-height:28px}
+.stat-bottom>span:not(.stat-live){display:none}
+.admin-analytics{grid-template-columns:1fr;gap:18px;margin-bottom:19px}
+.booking-chart-card .date-chip{display:inline-flex;font-size:10px;padding:7px}
+.date-chip .icon{display:none}
+.chart-summary{padding:0 22px}
+.week-chart{height:178px;margin-top:23px;gap:20px}
+.chart-column{height:152px}
+.occupancy-card{display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.occupancy-card>.dash-card-head{grid-column:1/-1;margin-bottom:8px}
+.occupancy-ring{width:143px;height:143px;margin:15px 0 24px 22px;padding:13px}
+.occupancy-ring strong{font-size:29px}
+.occupancy-ring>div>span{font-size:10px}
+.occupancy-legend{flex-direction:column;gap:15px;margin:0 24px 10px 12px}
+.occupancy-legend>div{display:flex;align-items:center;justify-content:space-between}
+.occupancy-legend span{font-size:12px}
+.occupancy-legend strong{margin:0;font-size:16px}
+.admin-details{gap:18px;margin-bottom:19px}
+.admin-details>.dash-card:last-child .zone-list{grid-template-columns:1fr;gap:0}
+.admin-shortcuts{grid-template-columns:1fr;gap:12px}
+.management-tile{padding:19px;gap:14px}
+.management-tile>.icon{display:block}
+.management-tile strong{font-size:13px}
+.management-tile small{font-size:12px}
+.dash-table-wrap{padding:0 8px 8px}
+.dash-table{min-width:550px}
+.dash-card-head{flex-wrap:wrap}
+.dash-card-head h2{font-size:16px}
+.card-link{font-size:11px}
+.zone-list{padding:0 22px 5px}
+.staff-action-row{grid-template-columns:1fr;gap:10px;margin-bottom:19px}
+.staff-action{padding:18px;gap:15px}
+.staff-action strong{font-size:13px}
+.staff-action small{font-size:11px}
+.staff-action>.icon{display:block}
+.arrival-list{padding:0 16px}
+.arrival-item{gap:9px}
+.arrival-time{width:40px}
+.arrival-time strong{font-size:13px}
+.arrival-person strong{font-size:12px}
+.arrival-person small{font-size:10px}
+.arrival-item .booking-state{font-size:8px;padding:5px}
+.arrival-open{width:18px}
+.quick-gate-card{padding:26px}
+.quick-gate-card>form{display:block}
+.staff-zone-map{padding:0 19px}
+.map-legend{gap:14px;padding:16px 19px}
+.customer-top-grid{gap:19px}
+.parking-search-card{padding:24px 22px 22px}
+.parking-search-card h2{font-size:31px}
+.parking-search-card h2 br{display:initial}
+.dashboard-search{display:block;padding:16px}
+.dashboard-search>.search-field{border-right:0;border-bottom:1px solid #dddeee;padding:0 0 12px}
+.search-time-row{padding:13px 0}
+.next-booking-card .dash-card-head h2{font-size:19px}
+.next-booking-location{margin:0 22px;gap:9px}
+.next-booking-location strong{font-size:13px}
+.next-booking-space{margin:22px}
+.pass-schedule{padding:0 23px 23px}
+.pass-actions{padding:21px 22px 12px}
+.pass-actions .btn{font-size:11px}
+.customer-stats{grid-template-columns:1fr;gap:10px;margin:20px 0 29px}
+.customer-stats>a{padding:18px 22px;gap:17px}
+.customer-stats>a>.stat-symbol{width:38px;height:38px}
+.customer-stats strong{font-size:23px;display:inline;margin-right:8px}
+.customer-stats>a>div{display:flex;align-items:center;flex:1;gap:7px}
+.customer-stats>a>div>span{display:inline;margin:0;font-size:13px}
+.customer-stats>a>.icon{display:block}
+.customer-zone-grid{grid-template-columns:1fr;gap:15px}
+.customer-zone-card{padding:22px}
+.customer-zone-footer{flex-wrap:nowrap}
+.customer-zone-footer small{font-size:10px}
+.vehicle-reminder{flex-wrap:wrap;padding:21px;gap:11px}
+.vehicle-reminder>div{flex:1}
+.vehicle-reminder strong{font-size:13px}
+.vehicle-reminder p{font-size:11px}
+.vehicle-reminder>span:last-child{margin-left:40px}
+.dashboard-updated{font-size:10px;gap:8px}
+}
+
+/* Bootstrap metric grid and final workspace refinements. */
+.dash-stats.row{display:flex;gap:0;margin-bottom:25px}
+.dash-stats.row>.col{min-width:0}
+.dash-stats.row .dash-stat{height:100%}
+.dash-stat{border-radius:14px}
+.dash-card{border-radius:14px}
+.dash-heading h1{font-size:31px}
+.dash-heading p{font-size:13px;color:#8490a9}
+.dash-card-head h2{font-size:18px}
+.dash-card-head p{font-size:12px;color:#8895ac}
+.dash-heading .btn{font-size:12px}
+.stat-featured{background:linear-gradient(135deg,#645be6,#4a42bd);border-color:#5b52d3}
+.stat-featured .stat-top>span:first-child{color:#e6e4ff}
+.stat-featured .stat-bottom{color:#d1cff8}
+.stat-featured .stat-symbol{color:#e4e1ff}
+.stat-featured .stat-live i{background:#c7c2ff}
+.stat-bottom{font-size:11px}
+.state-ACTIVE{color:#55a58b;background:#e9f7f1}
+.state-COMPLETED{color:#8294ce;background:#eff2fe}
+.state-BOOKED{color:#b99b57;background:#fff7e7}
+.state-CANCELLED{color:#be8193;background:#fceff3}
+.quick-gate-card{background:linear-gradient(150deg,#29334f,#3e436e);border-color:#313953}
+.parking-search-card{background:linear-gradient(130deg,#5452bc,#363b71);border-color:#5452bc}
+.parking-search-card h2{font-size:34px}
+.parking-search-card p,.quick-gate-card>p{color:#c5c7e1}
+.find-parking-button,.gate-entry{background:#eeecff;border-color:#eeecff;color:#8475cb}
+.find-parking-button:hover,.gate-entry:hover{background:#dfdbff;border-color:#dfdbff;color:#7360bf}
+.pass-actions .btn{font-size:12px}
+.dash-table td{font-size:12px}
+.table-person strong{font-size:12px}
+.table-person small,.dash-table small{font-size:11px}
+.sidebar-help .btn{font-size:11px}
+.staff-action strong{font-size:14px}
+.customer-zone-card h3{font-size:17px}
+.customer-zone-footer{flex-wrap:wrap}
+.customer-zone-footer a{font-size:12px}
+.dash-heading .dash-secondary{background:#fff;color:#8c93ac;border-color:#e2e7f1}
+.dashboard-updated{font-size:11px}
+.customer-stats>a{border-radius:13px}
+.dashboard-empty p{color:#8e98b4}
+.notice-strip article{background:#f3f3ff;border-color:#e3e3f8}
+
+/* Responsive/accessibility override: applies only when this media condition matches. */
+@media(max-width:650px){.dash-heading h1{font-size:27px}
+.dash-card-head h2{font-size:17px}
+.dash-heading p{font-size:12px}
+.stat-bottom{font-size:10px}
+.dash-heading .btn{font-size:11px}
+.staff-workgrid .quick-gate-card{order:-1}
+.customer-stats>a>div>span{font-size:12px}
+.dashboard-updated{font-size:9px}
+.dash-table{min-width:580px}
+.occupancy-legend{margin-right:19px}
+.parking-search-card h2{font-size:30px}
+.pass-actions{flex-wrap:wrap}
+.next-booking-location{flex-wrap:wrap}
+.customer-zone-footer{flex-wrap:wrap}
+.staff-action strong{font-size:13px}
+.dash-heading-actions .dash-secondary{display:inline-flex}
+.dash-heading-actions{flex-wrap:wrap}
+.mini-slot-grid{grid-template-columns:repeat(auto-fit,minmax(47px,1fr))}
+}
+

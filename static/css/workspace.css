@@ -1,0 +1,301 @@
+/* PURPOSE: Active signed-in layout and shared page components. Loaded after Bootstrap by core/base.html; desktop sidebar begins at 992px. */
+/* Smart Campus Parking Management System Bootstrap workspace */
+/* Theme tokens shared by colors, borders, typography and Bootstrap overrides. */
+:root{--brand:#4f46e5;--brand-dark:#3730a3;--ink:#17243d;--muted:#728097;--line:#e8edf5;--canvas:#f5f7fc;--bs-primary:#4f46e5;--bs-primary-rgb:79,70,229;--bs-body-font-family:Inter,"Segoe UI",Arial,sans-serif;--bs-body-color:#17243d;--bs-border-color:#e8edf5}
+
+body.workspace-body{background:var(--canvas);font-family:var(--bs-body-font-family);font-size:14px;color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--brand);text-decoration:none}
+a:hover{color:var(--brand-dark)}
+h1,h2,h3,h4{letter-spacing:-.5px}
+h1{font-size:30px;font-weight:700;line-height:1.2}
+h2{font-size:23px;font-weight:650}
+h3{font-size:18px;font-weight:650}
+p{line-height:1.7}
+.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+.skip-link{position:fixed;top:10px;left:10px;z-index:1090;background:#fff;padding:12px;border-radius:8px;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+button:focus-visible,a:focus-visible{outline:3px solid #a5b4fc;outline-offset:3px}
+.workspace-sidebar{--bs-offcanvas-width:274px;background:#fff!important;border-right:1px solid var(--line)!important}
+.sidebar-brand{height:88px;padding:24px!important;flex-shrink:0;display:flex!important;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:750;letter-spacing:-1px;color:#202d4b}
+.brand:hover{color:#202d4b}
+.brand-mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:41px;background:linear-gradient(140deg,#655cf2,#453acf);color:white;border-radius:12px;font-size:27px;font-weight:650;box-shadow:0 5px 12px #4f46e51a}
+.brand-period{color:#655cf2;margin-left:-8px}
+/* Scrollable vertical navigation below the sidebar brand; overrides Bootstrap desktop offcanvas defaults. */
+.sidebar-body.offcanvas-body{display:flex!important;flex-direction:column;flex-grow:1!important;overflow-y:auto!important;padding:20px 16px 0!important;background:#fff!important}
+.workspace-switch{display:flex;align-items:center;gap:11px;padding:13px 10px;border:1px solid #e9edf5;border-radius:11px;background:#fafbfe}
+.workspace-switch-icon{display:grid;place-items:center;width:32px;height:34px;border-radius:8px;color:#6a67b4;background:#eeedfc}
+.workspace-switch-icon .icon{width:18px;height:18px}
+.workspace-switch strong{display:block;font-size:12px;font-weight:650;color:#394661}
+.workspace-switch small{display:block;font-size:10px;color:#8790a6;margin-top:3px}
+.nav-section-label{font-size:10px;font-weight:650;color:#a0aabe;letter-spacing:1.5px;margin:26px 13px 12px}
+.sidebar-nav a{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:9px;color:#788398;font-size:13px;font-weight:500;margin-bottom:5px;transition:background .15s,color .15s}
+.sidebar-nav a:hover{background:#f4f5fc;color:#4f46e5}
+.sidebar-nav a.active{color:#5146df;background:#eeedff;font-weight:650}
+.sidebar-nav .icon{width:19px;height:19px;stroke-width:1.6}
+.nav-plus{margin-left:auto;width:21px;height:21px;border-radius:6px;display:grid;place-items:center;background:#f0f1fb;color:#8e91bb}
+.sidebar-help{padding:20px 16px;margin:27px 7px 24px;border-radius:13px;background:linear-gradient(135deg,#f0f0ff,#f4f7ff);border:1px solid #e8e8fd}
+.sidebar-help-icon{display:inline-grid;place-items:center;width:33px;height:33px;background:#fff;border:1px solid #e6e5fc;color:#7b72cf;border-radius:9px;margin-bottom:12px}
+.sidebar-help strong{display:block;font-size:13px;line-height:1.6;color:#555278}
+.sidebar-help p{font-size:11px;color:#9494af;margin:8px 0 15px}
+.sidebar-help .btn{font-size:11px;padding:10px}
+.sidebar-profile{display:flex;align-items:center;gap:10px;padding:18px 9px;border-top:1px solid var(--line);margin-top:auto;position:sticky;bottom:0;background:#fff}
+.sidebar-profile>div{min-width:0}
+.sidebar-profile strong{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:155px}
+.sidebar-profile small{display:block;font-size:10px;color:#9aa2b5;margin-top:3px}
+.avatar{display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;border-radius:50%;background:#eeedff;color:#7871c9;font-size:13px;font-weight:650;flex-shrink:0}
+.online-indicator{width:6px;height:6px;background:#43b994;border-radius:50%;margin-left:auto;flex-shrink:0}
+/* Main page column; desktop media rules leave room for the fixed sidebar. */
+.workspace-shell{min-height:100vh;display:flex;flex-direction:column}
+/* Sticky header containing navigation, search, date and sign-out. */
+.workspace-header{height:80px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 32px;position:sticky;top:0;z-index:1010}
+.header-start{display:flex;align-items:center;gap:12px;min-width:0}
+.header-breadcrumb{display:flex;align-items:center;gap:13px;white-space:nowrap;font-size:12px;min-width:0}
+.header-breadcrumb>a{color:#929cae}
+.header-breadcrumb>span{color:#c0c7d3}
+.header-breadcrumb strong{font-weight:550;color:#535f76;overflow:hidden;text-overflow:ellipsis}
+.header-search{align-items:center;gap:9px;margin-left:auto;background:#f8f9fd;border:1px solid #edf0f7;border-radius:8px;padding:8px 11px;width:260px}
+.header-search>.icon{color:#a2abbe;width:16px;height:16px}
+.header-search input{border:0;outline:none;min-width:0;width:100%;background:transparent;font-size:11px;color:#5d6681}
+.header-search input::placeholder{color:#a0a9bd}
+.header-search button{background:none;border:0;padding:0;color:#919abb}
+.header-search button .icon{width:14px;height:14px}
+.header-user{display:flex;align-items:center;gap:14px}
+.header-date{font-size:11px;color:#8993a8}
+.icon-button{display:inline-flex;align-items:center;justify-content:center;width:35px;height:35px;border:1px solid #e8ecf5;border-radius:8px;color:#8a93ab;background:white}
+.icon-button:hover{background:#f3f3ff;color:#4f46e5}
+.icon-button .icon{width:17px;height:17px}
+.workspace-main{padding:30px 32px 35px;max-width:1650px;margin:auto;flex:1;outline:none}
+.workspace-footer{display:flex;justify-content:space-between;gap:12px;padding:19px 32px;border-top:1px solid #e7edf5;color:#a0a9bb;font-size:10px}
+.footer-dot{margin:0 7px}
+
+/* Page headings and reusable controls/cards/forms below the shared shell. */
+.page-heading,.dash-heading{margin-bottom:26px}
+.page-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.page-heading h1{margin:7px 0 10px}
+.page-heading p{font-size:13px;color:#8390a6;margin:0;max-width:720px}
+.eyebrow{display:block;color:#8b86c3;font-size:10px;letter-spacing:1.7px;font-weight:650}
+.heading-dot{color:#7770e1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:11px 17px;font-size:13px;font-weight:550}
+.btn .icon{width:17px;height:17px}
+.btn-primary{--bs-btn-bg:#4f46e5;--bs-btn-border-color:#4f46e5;--bs-btn-hover-bg:#4338ca;--bs-btn-hover-border-color:#4338ca;--bs-btn-active-bg:#3730a3;--bs-btn-active-border-color:#3730a3;--bs-btn-disabled-bg:#a6a0ee;--bs-btn-disabled-border-color:#a6a0ee;box-shadow:0 4px 8px #4f46e50b}
+.btn-outline-primary{--bs-btn-color:#635bd4;--bs-btn-border-color:#dedbf8;--bs-btn-hover-bg:#4f46e5;--bs-btn-hover-border-color:#4f46e5}
+.btn-outline-secondary,.dash-secondary{background:#fff;color:#7a8399;border:1px solid #e0e5f0}
+.btn-outline-secondary:hover,.dash-secondary:hover{color:#5d55bc;background:#f1f1fb;border-color:#d9d6f2}
+.btn-outline-danger{color:#cf8191;border-color:#f0dce1;background:#fff}
+.btn-dark{background:#283554;border-color:#283554}
+.btn-sm{font-size:11px;padding:7px 11px}
+.btn-light{color:#6861be;background:#fff;border-color:#fff}
+.card,.panel,.dash-card,.card-soft,.stat-card{border:1px solid #e7edf5;border-radius:14px;background:#fff;box-shadow:0 2px 3px #23345802}
+.panel,.card-soft{padding:25px}
+.card-header{border-bottom:1px solid #edf0f7;background:#fff;padding:21px 24px;border-radius:14px 14px 0 0!important}
+.card-header h2,.card-header h3{font-size:17px;margin:0;font-weight:650}
+.card-header p{font-size:12px;color:#8b97ad;margin:7px 0 0}
+.card-body{padding:24px}
+.card-footer{padding:17px 24px;border-top:1px solid #edf0f7;background:#fcfcff}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:22px}
+.section-heading h3{margin:0;font-size:18px}
+.section-heading a{font-size:12px}
+.step-label{font-size:10px;letter-spacing:1px;color:#a0a8c1}
+.helper,.helptext,.field-help{font-size:12px;color:#8995ac;line-height:1.7}
+.helptext{display:block;margin-top:6px}
+.helptext ul{padding-left:17px}
+.form-label,label{font-size:13px;font-weight:550;color:#536079;margin-bottom:8px}
+.form-control,.form-select{font-size:14px;border:1px solid #e2e7f1;border-radius:8px;padding:11px 12px;color:#4c5771;min-height:43px}
+.form-control::placeholder{color:#a9b1c3}
+.form-control:focus,.form-select:focus{border-color:#a59aef;box-shadow:0 0 0 3px #e8e5ff70}
+.errorlist{font-size:12px;color:#c46779;padding-left:18px;margin:8px 0}
+.table{font-size:13px;margin-bottom:0;color:#596680}
+.table>:not(caption)>*>*{padding:17px 16px;border-color:#eef1f7;vertical-align:middle}
+.table thead th{background:#f8f9fd;color:#939db2;font-size:11px;text-transform:uppercase;letter-spacing:.5px;font-weight:550;white-space:nowrap}
+.table tbody tr:last-child td{border-bottom:0}
+.table tbody tr:hover td{background:#fdfdff}
+.table small{display:block;color:#98a2b5;font-size:11px;margin-top:5px}
+.table strong{font-weight:550;color:#58627d}
+.status,.booking-state{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;border-radius:6px;font-size:11px;font-weight:550;padding:5px 9px;background:#f0f3fa;color:#8090ac}
+.status-BOOKED,.state-BOOKED{background:#fff6e5;color:#bd964a}
+.status-ACTIVE,.state-ACTIVE,.status-COMPLETED,.state-COMPLETED{background:#e8f7f2;color:#55a68d}
+.status-CANCELLED,.state-CANCELLED{background:#fceef1;color:#c78495}
+.booking-state i{width:4px;height:4px;background:currentColor;border-radius:50%}
+.empty-state{padding:48px 20px!important;text-align:center;color:#98a3b8;line-height:2;font-size:13px}
+.filter-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:23px}
+.filter-bar input{flex:1;min-width:200px}
+.filter-bar select{width:190px}
+.booking-reference{font-weight:600;color:#7366d0}
+.booking-row-actions{display:flex;align-items:center;gap:8px}
+.btn-slip{color:#8373ca;background:#f4f1ff;border:1px solid #e7e1fa;white-space:nowrap}
+.alert{font-size:13px;border-radius:10px}
+.live-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#60bc9e;margin-right:5px}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:18px;font-size:12px;color:#8d98ae;margin-bottom:23px}
+.legend>span{display:inline-flex;align-items:center}
+.live-label{font-size:11px;color:#78aa99}
+/* Responsive parking tiles used by the current map and booking availability picker. */
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:14px}
+.parking-space{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 9px;border:1px solid #e0e7f2;border-radius:11px;min-height:112px;transition:transform .15s,box-shadow .15s;background:#f8faff;text-align:center;color:#8491b1}
+.parking-space strong{font-size:23px;font-weight:600}
+.parking-space small,.parking-space span{font-size:11px}
+.parking-space:hover{transform:translateY(-2px);box-shadow:0 5px 15px #4b5e8710}
+.slot-AVAILABLE{background:#f0faf6;color:#76ac93;border-color:#d4ecdf}
+.slot-RESERVED{background:#fff9ed;color:#c3a76e;border-color:#f0e2bf}
+.slot-OCCUPIED{background:#fdf0f3;color:#c5879c;border-color:#f1d6df}
+.parking-space.selected{outline:3px solid #7c70dd;outline-offset:2px;background:#f1edff;color:#7b66c2;border-color:#dcd3f5}
+.parking-space:disabled{cursor:not-allowed;opacity:.6}
+.booking-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.metric{padding:24px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.metric>span{font-size:13px;color:#8e9ab1}
+.metric strong{display:block;font-size:32px;color:#4e5b7a;font-weight:600;margin:12px 0}
+.metric small{font-size:11px;color:#9ba6bb}
+.green{color:#65a88d}
+
+/* Shared page components */
+.page-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:12px;background:#f0edff;color:#9385ce}
+.page-icon .icon{width:22px;height:22px}
+.page-title-row{display:flex;align-items:center;gap:15px}
+.stepper{display:flex;gap:0;padding:19px 24px;margin-bottom:25px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.stepper li{display:flex;gap:10px;align-items:center;flex:1;color:#9fa7bd;font-size:12px;list-style:none}
+.stepper li>span{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;background:#f2f4fa;color:#a2acc1;font-size:11px}
+.stepper li.active{color:#8272c6;font-weight:600}
+.stepper li.active>span{background:#efebff;color:#927bd5}
+.form-note{display:flex;align-items:flex-start;gap:10px;background:#f7f6ff;border:1px solid #eeeafa;border-radius:9px;padding:13px 15px;color:#9a8bbb;font-size:12px;line-height:1.7;margin-bottom:20px}
+.form-note .icon{width:16px;height:16px;margin-top:2px}
+.mini-summary{padding:22px;border:1px solid var(--line);background:white;border-radius:13px;display:flex;align-items:center;gap:18px}
+.mini-summary>div{flex:1}
+.mini-summary small{font-size:12px;color:#92a0b7}
+.mini-summary strong{display:block;font-size:28px;color:#677393;line-height:1.4;font-weight:600}
+.map-toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:24px}
+.map-toolbar select{max-width:240px}
+.map-status-filter{display:flex;gap:5px;background:#f5f6fb;padding:5px;border-radius:9px;flex-wrap:wrap}
+.map-status-filter button{border:0;border-radius:6px;padding:8px 12px;color:#969eb6;background:transparent;font-size:11px}
+.map-status-filter button.active{background:#fff;color:#8675c6;box-shadow:0 2px 6px #25355408}
+.directory-person{display:flex;gap:12px;align-items:center}
+.directory-person strong{display:block}
+.field-help{font-size:11px}
+.zone-group-label{font-size:13px;font-weight:600;color:#8d95b0;margin-bottom:15px}
+.list-note{padding:15px 20px;background:#fafbff;border-top:1px solid #edf0f7;font-size:11px;color:#a1aac0}
+
+/* Booking confirmation and PDF actions */
+/* Printable-looking booking ticket and adjacent PDF/cancellation controls. */
+.booking-detail-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:25px;max-width:1120px;margin:auto;align-items:start}
+.booking-ticket{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.booking-ticket-top{padding:24px 28px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.booking-ticket-top .brand{font-size:23px}
+.booking-ticket-top .brand-mark{width:32px;height:35px;font-size:24px}
+.ticket-heading{display:flex;justify-content:space-between;align-items:center;padding:25px 28px 20px}
+.ticket-heading h2{font-size:27px;margin:8px 0;font-weight:650}
+.ticket-heading p{font-size:11px;color:#97a0b8;margin:0}
+.ticket-large-icon .icon{width:38px;height:38px;color:#b4a8e4;stroke-width:1.3}
+.ticket-space{margin:0 28px 24px;padding:20px;display:flex;align-items:center;justify-content:space-between;border-radius:12px;background:#f6f3ff;border:1px solid #e9e2f8;gap:15px}
+.ticket-space>div:first-child{display:flex;align-items:center;gap:12px;color:#9784c5}
+.ticket-space small{display:block;font-size:11px;color:#ae9dc9;margin-top:5px}
+.space-number{text-align:right;padding-left:20px;border-left:1px solid #e4dbf2}
+.space-number small{font-size:9px;letter-spacing:1px}
+.space-number strong{display:block;font-size:29px;color:#9280c7}
+.ticket-schedule{display:grid;grid-template-columns:repeat(3,1fr);padding:0 28px 24px;gap:12px}
+.ticket-schedule span{display:block;font-size:10px;letter-spacing:1px;color:#a0a8c2}
+.ticket-schedule strong{display:block;font-size:14px;margin:7px 0;font-weight:600}
+.ticket-schedule small{font-size:10px;color:#aab2c7}
+.ticket-divider{border-top:1px dashed #dcdfee;margin-bottom:25px}
+.ticket-details{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:0 28px 20px;margin:0}
+.ticket-details dt{font-size:11px;font-weight:400;color:#a6aec3;margin-bottom:5px}
+.ticket-details dd{font-size:13px;overflow-wrap:anywhere;margin:0}
+.ticket-footer{padding:20px;background:#fafbfe;color:#a9b1c5;font-size:10px;text-align:center}
+.ticket-footer .icon{width:13px;height:13px;margin-right:5px}
+.slip-actions .auth-symbol{display:grid;place-items:center;width:45px;height:45px;background:#f2edff;color:#a594d4;border-radius:12px;margin-bottom:20px}
+.slip-actions h3{font-size:21px;line-height:1.4;margin-bottom:12px}
+.slip-actions p,.arrival-notes p{font-size:13px;color:#9ba5be}
+.slip-actions small{display:block;text-align:center;font-size:10px;margin-top:15px;color:#a9b1c7}
+.arrival-notes{margin-top:22px}
+.arrival-notes h3{font-size:16px}
+.arrival-notes ol{padding-left:18px;color:#98a4bd;font-size:12px;line-height:1.9;margin:12px 0 0}
+.arrival-notes li{margin-bottom:9px}
+.cancel-reservation{margin-top:22px}
+
+/* Responsive/accessibility override: applies only when this media condition matches. */
+/* Keep brand and menu stacked vertically on desktop; Bootstrap supplies this only on mobile. */
+@media(min-width:992px){.workspace-sidebar{position:fixed!important;inset:0 auto 0 0;width:260px!important;height:100dvh;display:flex!important;flex-direction:column;visibility:visible!important;transform:none!important;z-index:1020;background:#fff!important}
+.workspace-shell{margin-left:260px}
+}
+
+/* Responsive/accessibility override: applies only when this media condition matches. */
+@media(min-width:1650px){.workspace-main{padding:40px 48px}
+.workspace-header{padding:0 48px}
+}
+
+/* Responsive/accessibility override: applies only when this media condition matches. */
+@media(max-width:1199px){.workspace-header{padding:0 24px}
+.workspace-main{padding:27px 24px}
+.booking-layout{grid-template-columns:1fr}
+.booking-detail-layout{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.ticket-schedule strong{font-size:12px}
+}
+
+/* Responsive/accessibility override: applies only when this media condition matches. */
+@media(max-width:991px){.workspace-sidebar{width:280px;max-width:calc(100vw - 40px)}
+.workspace-header{height:68px;padding:0 20px}
+.workspace-main{padding:25px 20px}
+.workspace-footer{padding:18px 20px}
+.sidebar-help{margin-top:24px}
+.header-breadcrumb{font-size:12px}
+.booking-detail-layout{grid-template-columns:1fr}
+}
+
+/* Responsive/accessibility override: applies only when this media condition matches. */
+@media(max-width:575px){.workspace-main{padding:23px 16px}
+.workspace-header{padding:0 16px;gap:8px}
+.header-breadcrumb>a,.header-breadcrumb>span{display:none}
+.header-breadcrumb strong{max-width:175px}
+.header-user{gap:7px}
+.page-heading{align-items:flex-start;flex-wrap:wrap;gap:17px}
+.page-heading h1{font-size:26px}
+.page-heading p{font-size:12px}
+.page-title-row{gap:11px}
+.page-icon{width:36px;height:38px}
+.page-icon .icon{width:19px;height:19px}
+.panel,.card-soft,.card-body{padding:20px}
+.card-header{padding:20px}
+.card-header h2,.card-header h3{font-size:17px}
+.table{font-size:12px}
+.table>:not(caption)>*>*{padding:14px 12px}
+.btn{font-size:12px;padding:10px 14px}
+.form-control,.form-select{font-size:14px}
+.stepper{padding:15px 12px;gap:12px}
+.stepper li{gap:6px;font-size:10px}
+.stepper li>span{width:22px;height:22px;font-size:9px;flex-shrink:0}
+.filter-bar input{flex-basis:100%}
+.filter-bar select{flex:1;width:auto}
+.booking-row-actions{flex-wrap:wrap}
+.slot-grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:10px}
+.parking-space{min-height:105px;padding:16px 7px}
+.parking-space strong{font-size:21px}
+.map-toolbar select{max-width:none}
+.map-status-filter{width:100%;justify-content:space-between}
+.map-status-filter button{font-size:10px;padding:8px 9px}
+.ticket-heading,.booking-ticket-top{padding:22px}
+.ticket-space{margin-left:22px;margin-right:22px}
+.ticket-schedule{padding:0 22px 22px}
+.ticket-schedule strong{font-size:12px}
+.ticket-schedule small{font-size:9px}
+.ticket-schedule span{font-size:8px}
+.ticket-details{padding:0 22px 22px}
+.ticket-footer{font-size:9px}
+.stats-grid{grid-template-columns:1fr 1fr}
+.workspace-footer{font-size:9px}
+.footer-dot{margin:0 3px}
+.section-heading{flex-wrap:wrap}
+.live-label{font-size:10px}
+}
+
+/* Responsive/accessibility override: applies only when this media condition matches. */
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}
+}
+
+
+/* Campus branding wraps the full project name in compact navigation. */
+.brand { min-width:0; }
+.campus-logo { flex:0 0 40px; width:40px; height:40px; }
+.brand .brand-name { font-size:14px; line-height:1.35; letter-spacing:0; max-width:220px; white-space:normal; }
+.sidebar-brand .brand-name { font-size:12px; max-width:155px; }
+.sidebar-brand { gap:8px; }
+.booking-ticket-top { gap:16px; flex-wrap:wrap; }
+.workspace-footer { gap:12px; flex-wrap:wrap; }

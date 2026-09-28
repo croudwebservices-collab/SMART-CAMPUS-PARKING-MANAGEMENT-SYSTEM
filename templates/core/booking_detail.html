@@ -1,0 +1,144 @@
+{% extends 'core/base.html' %} {# PURPOSE: Private booking confirmation, status,
+schedule, PDF slip download and cancellation action. #} {% block title %}Booking
+#{{ booking.pk }} | ParkEase{% endblock %}{% block content %} {# Main page
+content: values are escaped by Django; access control is enforced in the view.
+#}
+
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">YOUR PARKING RESERVATION</div>
+    <h1>
+      {% if booking.status == 'CANCELLED' %}Booking cancelled{% elif
+      booking.status == 'COMPLETED' %}Journey complete{% elif booking.status ==
+      'ACTIVE' %}You're checked in{% else %}Your space is reserved{% endif
+      %}<span class="heading-dot">.</span>
+    </h1>
+    <p>Everything you need for a smooth arrival, in one place.</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{% url 'my_bookings' %}"
+    >&larr; All bookings</a
+  >
+</div>
+<div class="booking-detail-layout">
+  <section class="booking-ticket">
+    <div class="booking-ticket-top">
+      <a class="brand" href="{% url 'dashboard' %}"
+        ><span class="brand-mark">P</span>ParkEase.</a
+      ><span class="status status-{{ booking.status }}"
+        >{{ booking.get_status_display }}</span
+      >
+    </div>
+    <div class="ticket-heading">
+      <div>
+        <div class="eyebrow">PARKING BOOKING</div>
+        <h2>#PE-{{ booking.pk|stringformat:'06d' }}</h2>
+        <p>Booked {{ booking.created_at|date:'d M Y, H:i' }} IST</p>
+      </div>
+      <div class="ticket-large-icon">
+        {% include 'core/icon.html' with name='receipt' %}
+      </div>
+    </div>
+    <div class="ticket-space">
+      <div>
+        {% include 'core/icon.html' with name='pin' %}<span
+          >{{ booking.slot.zone.name }}<small
+            >{{ booking.slot.zone.zone_type }}</small
+          ></span
+        >
+      </div>
+      <div class="space-number">
+        <small>YOUR SLOT</small><strong>{{ booking.slot.slot_no }}</strong>
+      </div>
+    </div>
+    <div class="ticket-schedule">
+      <div>
+        <span>DATE</span><strong>{{ booking.booking_date|date:'d M Y' }}</strong
+        ><small>{{ booking.booking_date|date:'l' }}</small>
+      </div>
+      <div>
+        <span>ARRIVAL</span><strong>{{ booking.from_time|time:'h:i A' }}</strong
+        ><small>India Standard Time</small>
+      </div>
+      <div>
+        <span>DEPARTURE</span><strong>{{ booking.to_time|time:'h:i A' }}</strong
+        ><small>India Standard Time</small>
+      </div>
+    </div>
+    <div class="ticket-divider"></div>
+    <dl class="ticket-details">
+      <div>
+        <dt>Customer</dt>
+        <dd>{{ booking.user.get_full_name|default:booking.user.username }}</dd>
+      </div>
+      <div>
+        <dt>Vehicle number</dt>
+        <dd>{{ booking.vehicle.vehicle_no }}</dd>
+      </div>
+      <div>
+        <dt>Vehicle type</dt>
+        <dd>{{ booking.vehicle.get_vehicle_type_display }}</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd>{{ booking.user.email|default:'Not provided' }}</dd>
+      </div>
+    </dl>
+    <div class="ticket-footer">
+      {% include 'core/icon.html' with name='lock' %} Keep your booking
+      reference handy when you arrive.
+    </div>
+  </section>
+
+  <aside>
+    <section class="panel slip-actions">
+      <div class="auth-symbol">
+        {% include 'core/icon.html' with name='download' %}
+      </div>
+      <h3>Take your booking with you.</h3>
+      <p>Download a PDF slip to save on your phone or print for your visit.</p>
+      <a
+        class="btn btn-primary w-100"
+        href="{% url 'booking_slip' booking.pk %}"
+        >{% include 'core/icon.html' with name='download' %} Download PDF
+        slip</a
+      ><small>Includes your space, schedule and booking status.</small>
+    </section>
+
+    <section class="panel arrival-notes">
+      <h3>Before you arrive</h3>
+      {% if booking.status == 'CANCELLED' %}
+      <p>
+        This reservation is cancelled. Its slip is a record only and cannot be
+        used for entry.
+      </p>
+      <a href="{% url 'book_slot' %}">Make a new booking &rarr;</a>{% elif
+      booking.status == 'COMPLETED' %}
+      <p>Your visit is complete. You can keep the PDF slip for your records.</p>
+      <a href="{% url 'book_slot' %}">Book your next visit &rarr;</a>{% else %}
+      <ol>
+        <li>Arrive during your reserved time.</li>
+        <li>Show your booking or slip to the staff.</li>
+        <li>
+          Park in your assigned space and check out before departure time.
+        </li>
+      </ol>
+      {% endif %}
+    </section>
+    {% if booking.status == 'BOOKED' %}
+    <form
+      method="post"
+      action="{% url 'cancel_booking' booking.pk %}"
+      class="cancel-reservation"
+      onsubmit="
+        return confirm('Cancel this reservation? Your space will be released.');
+      "
+    >
+      {# CSRF token protects this POST form from cross-site submissions. #}{%
+      csrf_token %}<button class="btn btn-outline-danger w-100">
+        Cancel reservation
+      </button>
+    </form>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'core/base.html' %} {# PURPOSE: Booking form and live availability
+grid. Staff type username/vehicle number; customers select their own approved
+vehicle. #} {% block content %} {# Main page content: values are escaped by
+Django; access control is enforced in the view. #}
+<div class="page-heading">
+  <div>
+    <div class="eyebrow">RESERVE YOUR SPACE</div>
+    <h1>
+      {% if staff_booking %}Book for a customer{% else %}Where will you park?{%
+      endif %}
+    </h1>
+    <p>Select a date and time, then choose an available parking space.</p>
+  </div>
+</div>
+<div class="booking-layout">
+  <section class="panel">
+    <div class="section-heading">
+      <h3>Booking details</h3>
+      <span class="step-label">01 / DETAILS</span>
+    </div>
+    {% if staff_booking %}
+    <p class="helper">
+      New customer? <a href="{% url 'people' %}">Create an account first</a>.
+      Enter their username and vehicle number.
+    </p>
+    {% else %}
+    <p class="helper">
+      First visit?
+      <a href="{% url 'vehicles' %}">Register your vehicle</a> before booking.
+    </p>
+    {% endif %}
+    <form method="post" id="booking-form">
+      {# CSRF token protects this POST form from cross-site submissions. #}{%
+      csrf_token %}{{ form.non_field_errors }}
+      <div class="row">
+        {% for field in form %}
+        <div class="col-md-6 mb-3">
+          <label for="{{ field.id_for_label }}" class="form-label"
+            >{{ field.label }}</label
+          >{{ field }}{{ field.errors }}
+        </div>
+        {% endfor %}
+      </div>
+      <button class="btn btn-primary w-100" type="submit">
+        Confirm booking &#8594;
+      </button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading">
+      <h3>Choose your space</h3>
+      <span class="step-label">02 / SELECT</span>
+    </div>
+    <p class="helper" id="availability-message" role="status">
+      Enter a date, start and end time to see available spaces.
+    </p>
+    <div class="legend">
+      <span><i class="live-dot"></i>Available</span
+      ><span><i class="live-dot" style="background: #d4a44b"></i>Reserved</span
+      ><span><i class="live-dot" style="background: #c9786f"></i>Occupied</span>
+    </div>
+    <div id="booking-slots" class="slot-grid compact"></div>
+    <p class="helper mt-4">
+      Availability is checked again when you confirm. Times are in India
+      Standard Time.
+    </p>
+  </section>
+</div>
+{% endblock %}{% block scripts %} {# Page behavior runs after the markup exists;
+server validation remains authoritative. #}
+<script src="/static/js/booking.js"></script>
+{% endblock %}

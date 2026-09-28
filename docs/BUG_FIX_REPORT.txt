@@ -1,0 +1,107 @@
+Smart Campus Parking Management System - BUG FIX REPORT
+============================================================
+Date: 26 September 2026
+Confirmed in this audit: 7 issues fixed (6 backend, 1 frontend).
+Prior sidebar/manual-entry changes are recorded separately below.
+
+B01 - Unapproved vehicle could enter after approval was revoked
+Severity: High (business authorization).
+Reproduce: create a valid booking, set vehicle.approved=False, submit staff entry
+inside its time window. Previously the booking became ACTIVE and a log was added.
+Cause: gate entry checked reservation/time/occupancy but did not recheck approval.
+Fix: reject entry when vehicle approval is false, before creating a log.
+Location: parking/views.py, gate().
+Verification: test_unapproved_vehicle_cannot_enter passes after failing before.
+Checkout remains allowed for an already-inside vehicle whose approval is revoked.
+
+B02 - Deactivated customer could still be checked in
+Severity: High (account eligibility).
+Reproduce: deactivate the owner of a valid booking, then submit staff entry.
+Previously an INSIDE log was created despite the account being inactive.
+Fix: require vehicle.user.is_active for entry, without blocking checkout.
+Location: parking/views.py, gate().
+Verification: test_inactive_customer_cannot_enter passes after failing before;
+test_withdrawn_approval_does_not_prevent_checkout also passes.
+
+B03 - Customer directory included superusers and inactive accounts
+Severity: Medium (role classification/account eligibility).
+Reproduce: create a superuser with its default USER profile and an inactive
+customer, then open the staff customer directory. Both appeared as customers.
+Fix: exclude is_superuser=True and is_active=False before applying role filters.
+Location: parking/views.py, people().
+Verification: test_directory_excludes_superusers_and_inactive_accounts.
+Note: this directory now lists accounts eligible for active portal work; records
+remain in the database and can be administered through Django administration.
+
+B04 - Report customer total disagreed with dashboard
+Severity: Medium (incorrect reporting).
+Reproduce: add inactive accounts/superusers whose profile is USER. Reports counted
+3 customers in the regression fixture while the dashboard correctly counted 1.
+Fix: apply the dashboard's active/non-superuser customer filters to the report.
+Location: parking/views.py, reports().
+Verification: test_report_customer_count_matches_dashboard.
+
+B05 - Booking-reference search returned no reservation
+Severity: Medium (advertised search functionality).
+Reproduce: search for PE-000001 or #PE-000001 using the booking/header search.
+Previously only vehicle, username and slot strings were queried.
+Fix: recognize the printed PE reference, validate/bound the numeric ID and add
+its primary-key match inside the existing owner-scoped query.
+Location: parking/views.py, my_bookings().
+Verification: test_booking_reference_search_finds_booking checks both formats;
+test_booking_reference_search_keeps_owner_scope protects customer privacy.
+
+B06 - Staff could book for a superuser with the default USER profile
+Severity: Medium (role classification).
+Reproduce: enter that superuser's username in the staff booking form and supply
+a new vehicle number. Previously a reservation/vehicle could be created for it.
+Fix: typed username resolution and directory-prefill lookup both exclude
+superusers, in addition to requiring an active USER account.
+Location: parking/forms.py, StaffBookingForm.
+Verification: test_staff_cannot_book_for_superuser_with_default_profile.
+
+B07 - Availability choices stayed usable after date/time was cleared or API failed
+Severity: Medium (stale UI; backend conflict validation already remained active).
+Reproduce: load/select an available slot, then clear a time. The old tile stayed
+visible. On request failure, old dropdown options also remained selectable.
+Fix: clear tiles/options and disable submission before each refresh; show an
+incomplete-window message, keep the form disabled on failure, and enable it only
+after a successful response with available spaces. Preserve a preferred slot
+only when the new response still lists it. Ignore older response generations.
+Location: static/js/booking.js.
+Verification: scripts/verify_booking_ui.py fails before the fix and passes after;
+full customer/staff booking workflows also pass in scripts/verify_ui.py.
+
+PRIOR SESSION FIX VERIFIED AGAIN
+- Desktop sidebar had brand/menu arranged in a row, pushing navigation off-screen.
+  static/css/workspace.css uses flex-direction:column at >=992px.
+  Full browser captures now assert sidebar link containment and placement.
+
+REQUESTED UX CHANGE RETAINED (not counted as a new audit bug)
+- Staff Customer and Vehicle selectors were replaced by a typed customer username
+  and required vehicle number. The old customer-change page reload was removed.
+  Customer self-service vehicle selection remains owner-scoped.
+  Real browser verification confirms the staff flow at mobile size.
+
+OTHER WORK DELIVERED
+- Explanatory comments throughout first-party backend/frontend source.
+- Readable CSS rule boundaries; no vendor-library changes.
+- 10 additional backend regressions and focused availability browser checks.
+- Expanded full browser checks and a repeatable 7-command audit runner.
+- Updated quick-start workflow and full Markdown/TXT/DOCX documentation.
+
+VALIDATION
+49/49 backend tests; both browser scripts; Django checks; migration drift check;
+source/template compilation; dependency consistency: all passed.
+See TESTING_REPORT.txt and .artifacts/audit/ for exact commands and raw logs.
+
+DATA / SCHEMA
+No application database records were edited for testing. Temporary test databases
+were used. No schema change or new migration was required. Source snapshot:
+.artifacts/audit/source-before-audit.zip (source only; not a database backup).
+
+KNOWN LIMITS
+This report covers confirmed issues and fixes, not a guarantee of zero bugs.
+Production deployment, live SMTP, concurrency stress and non-Chrome behavior were
+not tested. Direct Django-admin record editing bypasses portal service workflows.
+Further operational limits are documented in PROJECT_DOCUMENTATION.md section 14.

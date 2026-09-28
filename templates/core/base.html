@@ -1,0 +1,208 @@
+{% load static %}<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="icon" href="{% static 'img/favicon.svg' %}" />
+    <title>{% block title %}{{ page_title }} | ParkEase{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'css/workspace.css' %}" />
+    {% block extra_css %}{% endblock %}
+  </head>
+  <body class="workspace-body">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <aside
+      class="offcanvas-lg offcanvas-start workspace-sidebar"
+      tabindex="-1"
+      id="workspaceSidebar"
+      aria-labelledby="sidebarTitle"
+    >
+      <div class="offcanvas-header sidebar-brand">
+        <a id="sidebarTitle" class="brand" href="{% url 'dashboard' %}"
+          ><span class="brand-mark">P</span>ParkEase<span class="brand-period"
+            >.</span
+          ></a
+        ><button
+          type="button"
+          class="btn-close d-lg-none"
+          data-bs-dismiss="offcanvas"
+          data-bs-target="#workspaceSidebar"
+          aria-label="Close menu"
+        ></button>
+      </div>
+      <div class="offcanvas-body sidebar-body">
+        <div class="workspace-switch">
+          <span class="workspace-switch-icon"
+            >{% if portal_role == 'ADMIN' %}{% include 'core/icon.html' with
+            name='shield' %}{% elif portal_role == 'GUARD' %}{% include
+            'core/icon.html' with name='gate' %}{% else %}{% include
+            'core/icon.html' with name='car' %}{% endif %}</span
+          >
+          <div>
+            <strong>{{ role_label }} workspace</strong
+            ><small>Parking management</small>
+          </div>
+        </div>
+        <div class="nav-section-label">WORKSPACE</div>
+        <nav class="sidebar-nav" aria-label="Main navigation">
+          <a href="{% url 'dashboard' %}" data-page="dashboard"
+            >{% include 'core/icon.html' with name='grid' %}<span
+              >Dashboard</span
+            ></a
+          ><a href="{% url 'slots' %}" data-page="slots"
+            >{% include 'core/icon.html' with name='pin' %}<span
+              >Parking spaces</span
+            ></a
+          ><a href="{% url 'book_slot' %}" data-page="book_slot"
+            >{% include 'core/icon.html' with name='calendar' %}<span
+              >New booking</span
+            ><span class="nav-plus">+</span></a
+          ><a href="{% url 'my_bookings' %}" data-page="my_bookings"
+            >{% include 'core/icon.html' with name='receipt' %}<span
+              >{% if portal_role == 'USER' %}My bookings{% else %}All bookings{%
+              endif %}</span
+            ></a
+          >{% if portal_role == 'USER' %}<a
+            href="{% url 'vehicles' %}"
+            data-page="vehicles"
+            >{% include 'core/icon.html' with name='car' %}<span
+              >My vehicles</span
+            ></a
+          >{% else %}<a href="{% url 'gate' %}" data-page="gate"
+            >{% include 'core/icon.html' with name='gate' %}<span
+              >Gate management</span
+            ></a
+          ><a href="{% url 'people' %}" data-page="people"
+            >{% include 'core/icon.html' with name='users' %}<span
+              >{% if portal_role == 'ADMIN' %}Customers &amp; staff{% else
+              %}Customers{% endif %}</span
+            ></a
+          >{% endif %}{% if portal_role == 'ADMIN' %}
+          <div class="nav-section-label">MANAGEMENT</div>
+          <a href="{% url 'manage_parking' %}" data-page="manage_parking"
+            >{% include 'core/icon.html' with name='settings' %}<span
+              >Zones &amp; spaces</span
+            ></a
+          ><a href="{% url 'reports' %}" data-page="reports"
+            >{% include 'core/icon.html' with name='chart' %}<span
+              >Reports &amp; analytics</span
+            ></a
+          >{% endif %}<a href="{% url 'penalties' %}" data-page="penalties"
+            >{% include 'core/icon.html' with name='clock' %}<span
+              >Penalties</span
+            ></a
+          >
+        </nav>
+        <div class="sidebar-help">
+          <span class="sidebar-help-icon"
+            >{% include 'core/icon.html' with name='pin' %}</span
+          ><strong>Every journey starts<br />with a space.</strong>
+          <p>Reserve your spot in a few clicks.</p>
+          <a class="btn btn-primary w-100" href="{% url 'book_slot' %}"
+            >Book a space {% include 'core/icon.html' with name='arrow' %}</a
+          >
+        </div>
+        <div class="sidebar-profile">
+          <span class="avatar"
+            >{{ user.first_name|default:user.username|first|upper }}</span
+          >
+          <div>
+            <strong>{{ user.get_full_name|default:user.username }}</strong
+            ><small>{{ role_label }} account</small>
+          </div>
+          <span class="online-indicator" title="Signed in"></span>
+        </div>
+      </div>
+    </aside>
+    <div class="workspace-shell">
+      <header class="workspace-header">
+        <div class="header-start">
+          <button
+            type="button"
+            class="icon-button d-lg-none"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#workspaceSidebar"
+            aria-controls="workspaceSidebar"
+            aria-label="Menu"
+          >
+            {% include 'core/icon.html' with name='menu' %}
+          </button>
+          <div class="header-breadcrumb">
+            <a href="{% url 'dashboard' %}">Workspace</a><span>/</span
+            ><strong>{{ page_title }}</strong>
+          </div>
+        </div>
+        <form
+          class="header-search d-none d-xl-flex"
+          method="get"
+          action="{% url 'my_bookings' %}"
+          role="search"
+        >
+          {% include 'core/icon.html' with name='search' %}<input
+            name="q"
+            aria-label="Search bookings"
+            placeholder="Search vehicle or booking..."
+          /><button type="submit" aria-label="Search">
+            {% include 'core/icon.html' with name='arrow' %}
+          </button>
+        </form>
+        <div class="header-user">
+          <span class="header-date d-none d-md-inline"
+            >{% now 'D, d M Y' %}</span
+          ><span class="avatar d-none d-sm-inline-flex"
+            >{{ user.first_name|default:user.username|first|upper }}</span
+          >
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}<button
+              class="icon-button"
+              aria-label="Log out"
+              title="Log out"
+            >
+              {% include 'core/icon.html' with name='logout' %}
+            </button>
+          </form>
+        </div>
+      </header>
+      <main
+        id="main-content"
+        class="workspace-main container-fluid"
+        tabindex="-1"
+      >
+        {% for message in messages %}
+        <div
+          class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show"
+          role="status"
+        >
+          {{ message }}<button
+            class="btn-close"
+            data-bs-dismiss="alert"
+            aria-label="Dismiss notification"
+          ></button>
+        </div>
+        {% endfor %}{% block content %}{% endblock %}
+      </main>
+      <footer class="workspace-footer">
+        <span
+          >ParkEase <span class="footer-dot">&middot;</span> Parking, made
+          simple.</span
+        ><span>All times in IST</span>
+      </footer>
+    </div>
+    <script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+    <script>
+      const currentPage = "{{ request.resolver_match.url_name }}";
+      const navPage = ["booking_detail", "booking_slip"].includes(currentPage)
+        ? "my_bookings"
+        : currentPage;
+      const activeLink = document.querySelector(
+        '[data-page="' + navPage + '"]',
+      );
+      if (activeLink) {
+        activeLink.classList.add("active");
+        activeLink.setAttribute("aria-current", "page");
+      }
+    </script>
+    {% block scripts %}{% endblock %}
+  </body>
+</html>

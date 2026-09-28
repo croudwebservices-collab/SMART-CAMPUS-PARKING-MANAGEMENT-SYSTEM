@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+{# PURPOSE: Administrator zone/space creation forms and existing parking layout. #}
+{% block content %}
+{# Main page content: values are escaped by Django; access control is enforced in the view. #}
+<div class="page-heading"><div><div class="eyebrow">PARKING CONFIGURATION</div><h1>A place for every vehicle.</h1><p>Create a zone, add its spaces, and start accepting bookings.</p></div></div><div class="booking-layout">
+<section class="panel"><h3>Add parking zone</h3><form method="post">{# CSRF token protects this POST form from cross-site submissions. #}{% csrf_token %}<input type="hidden" name="action" value="zone">{{ zone_form.as_p }}<button class="btn btn-primary">Create zone</button></form></section>
+
+<section class="panel"><h3>Add parking slot</h3><form method="post">{# CSRF token protects this POST form from cross-site submissions. #}{% csrf_token %}<input type="hidden" name="action" value="slot">{{ slot_form.as_p }}<button class="btn btn-primary">Create slot</button></form></section>
+</div>{% for zone in zones %}
+<section class="panel mt-4"><div class="section-heading"><h3>{{ zone.name }}</h3><span class="text-secondary">{{ zone.zone_type }} &middot; {{ zone.slots.count }} spaces</span></div><div class="slot-grid">{% for slot in zone.slots.all %}<div class="parking-space"><strong>{{ slot.slot_no }}</strong><small>Configured</small></div>{% empty %}<p>Add your first slot using the form above.</p>{% endfor %}</div></section>
+{% endfor %}{% endblock %}

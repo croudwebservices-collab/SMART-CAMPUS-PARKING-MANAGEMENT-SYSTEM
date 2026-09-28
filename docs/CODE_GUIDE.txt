@@ -1,0 +1,50 @@
+Smart Campus Parking Management System - CODE KAHAN HAI AUR KYA KAAM KARTA HAI
+================================================
+
+Backend samajhne ka order:
+1. parking/models.py: database ki tables aur unke relations.
+2. parking/urls.py: kaun sa URL kis function ko call karta hai.
+3. parking/views.py: request lena, permission check aur response dena.
+4. parking/forms.py: user input sahi hai ya nahi; staff username/vehicle entry.
+5. parking/services.py: asli booking rules; timing, ownership aur overlap check.
+6. parking/dashboard.py: admin/staff/customer dashboard ka data banana.
+7. parking/pdf.py: booking slip ka PDF banana.
+8. parking/auth_views.py: reset email limit aur delivery-error handling.
+
+Frontend samajhne ka order:
+1. templates/core/base.html: sidebar, header aur common page structure.
+2. templates/core/book.html: booking form aur parking slots ka section.
+3. static/js/booking.js: date/time se slots mangna aur selected slot update karna.
+4. static/css/workspace.css: main pages ka layout aur styling.
+5. templates/core/dashboards/: har role ka alag dashboard.
+6. static/css/dashboard.css: dashboard cards aur charts ki styling.
+7. auth_base.html + static/css/auth.css + static/js/auth.js: login/reset screens.
+
+Common changes:
+- Sidebar item: base.html; actual access permission views.py/decorators.py mein.
+- Booking field: forms.py; save/validation services.py aur views.py mein.
+- Slot availability: services.py; browser update booking.js mein.
+- Late fee: views.py ke gate function mein; ab INR 50 per started hour.
+- Dashboard counts: dashboard.py; report count reports view mein.
+- Database field: models.py badlo, phir nayi migration banao.
+- Password/email setup: settings.py aur auth_views.py.
+- PDF appearance: pdf.py.
+- Page CSS: workspace.css/dashboard.css/auth.css; style.css purani file hai.
+
+Comments ka matlab:
+PURPOSE file ka overall kaam batata hai. Function/class ke upar ka comment uska
+role batata hai. Andar ke comments batate hain ki important check kyon hai.
+HTML mein Django comments browser output mein show nahi hote. CSS/JS comments
+sirf code padhne ke liye hain. Vendor Bootstrap ko change nahi kiya gaya.
+
+Testing aur reports:
+- scripts/run_checks.py: saare documented checks ek command se chalata hai.
+- docs/TESTING_REPORT.txt: kya test hua, result, evidence aur kya test nahi hua.
+- docs/BUG_FIX_REPORT.txt: issue, reproduction, fix location aur validation.
+- docs/PROJECT_DOCUMENTATION.docx: editable Word documentation.
+- docs/PROJECT_DOCUMENTATION.md/.txt: same documentation readable text mein.
+- .artifacts/audit/: raw logs aur machine-readable result.
+- .artifacts/ui/: screenshots aur sample PDF.
+
+Real db.sqlite3 mein audit ke test records add nahi kiye gaye. Backend tests aur
+browser test temporary databases use karte hain.

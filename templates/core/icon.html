@@ -1,0 +1,1 @@
+{# PURPOSE: Reusable local SVG sprite icon. The caller supplies the icon name; decorative icons are hidden from screen readers. #}{% load static %}<svg class="icon" aria-hidden="true" focusable="false"><use href="{% static 'img/icons.svg' %}#{{ name }}"></use></svg>

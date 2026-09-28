@@ -1,0 +1,10 @@
+{% extends 'core/base.html' %}
+{# PURPOSE: Dashboard wrapper: select the role partial and render active notices and the availability timestamp. #}
+{% load static %}
+{% block title %}{% if role == 'ADMIN' %}Admin overview{% elif role == 'GUARD' %}Staff workspace{% else %}My dashboard{% endif %} | Smart Campus Parking Management System{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block content %}
+{# Main page content: values are escaped by Django; access control is enforced in the view. #}
+<div class="dashboard-page dashboard-{{ role|lower }}">{% include dashboard_template %}{% if notices %}
+<section class="notice-strip" aria-label="Parking notices">{% for notice in notices %}<article><span class="notice-mark">i</span><div><strong>{{ notice.title }}</strong><p>{{ notice.message }}</p></div></article>{% endfor %}</section>
+{% endif %}<div class="dashboard-updated"><span><span class="live-dot"></span>Availability checked at {{ updated_at|date:'H:i' }} IST</span><a href="{% url 'dashboard' %}">Refresh overview &circlearrowright;</a></div></div>{% endblock %}

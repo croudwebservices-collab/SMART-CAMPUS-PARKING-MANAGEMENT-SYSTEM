@@ -1,0 +1,9 @@
+{% extends 'core/base.html' %}
+{# PURPOSE: Authorized account creation and eligible account directory with prefilled booking links. #}
+{% block content %}
+{# Main page content: values are escaped by Django; access control is enforced in the view. #}
+<div class="page-heading"><div><div class="eyebrow">PEOPLE</div><h1>{% if is_admin %}Customers & staff{% else %}Customers{% endif %}</h1><p>Create an account so every customer can manage their own bookings.</p></div></div><div class="booking-layout">
+<section class="panel"><h3>Create account</h3><form method="post">{# CSRF token protects this POST form from cross-site submissions. #}{% csrf_token %}{{ form.as_p }}{% if is_admin %}<p><label for="account-role">Account type</label><select id="account-role" name="role" class="form-select"><option value="USER">Customer</option><option value="GUARD">Staff</option></select></p>{% endif %}<button class="btn btn-primary">Create account</button></form></section>
+
+<section class="panel"><h3>Account directory</h3><div class="table-responsive"><table class="table"><thead><tr><th>Account</th><th>Role</th><th>Action</th></tr></thead><tbody>{% for person in people %}<tr><td><strong>{{ person.get_full_name|default:person.username }}</strong>{% if person.has_usable_password %}<small class="d-block">{{ person.username }}</small>{% else %}<small class="d-block">Walk-in customer</small>{% endif %}<small class="d-block">{{ person.email }}</small></td><td>{% if person.profile.role == 'GUARD' %}Staff{% else %}Customer{% endif %}</td><td>{% if person.profile.role == 'USER' %}<a href="{% url 'book_slot' %}?customer={{ person.pk }}">Book a slot &rarr;</a>{% else %}&mdash;{% endif %}</td></tr>{% empty %}<tr><td colspan="3" class="empty-state">No accounts yet.</td></tr>{% endfor %}</tbody></table></div></section>
+</div>{% endblock %}

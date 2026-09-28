@@ -1,0 +1,20 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">PARKING RULES</div><h1>Penalty management</h1><p>{% if can_issue_penalty %}Record a parking violation and review customer penalties.{% else %}View penalties for your vehicles and their payment status.{% endif %}</p></div></div>
+<section class="panel mb-4">
+<h2 class="h5">How penalties work</h2>
+<p>Late checkout automatically adds <strong>INR 50 per started hour</strong> after the booking ends. Admin or staff can record other parking violations with a reason and amount.</p>
+<p class="helper mb-0">{% if can_record_payment %}After receiving payment outside this app, use “Mark paid” to update the record.{% elif can_issue_penalty %}Only an administrator can mark a penalty as paid after receiving payment.{% else %}Contact the parking office to settle a penalty. An administrator will update its status after payment.{% endif %} No online payment is collected on this page.</p>
+</section>
+{% if can_issue_penalty %}
+<section class="panel mb-4"><h2 class="h5">Add a penalty</h2>
+<form method="post" id="penalty-form">{% csrf_token %}<input type="hidden" name="action" value="create">
+{{ penalty_form.non_field_errors }}<div class="row">{% for field in penalty_form %}<div class="col-md-6 mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}</div>
+<p class="helper">Enter a registered vehicle number. If you include a booking reference, it must belong to that vehicle.</p><button type="submit" class="btn btn-primary">Add penalty</button></form></section>
+{% endif %}
+<section class="panel"><h2 class="h5">{% if can_issue_penalty %}All penalties{% else %}My penalties{% endif %}</h2><div class="table-responsive"><table class="table align-middle"><thead><tr><th>Vehicle / customer</th><th>Booking</th><th>Reason</th><th>Amount</th><th>Status</th><th>Date</th>{% if can_record_payment %}<th>Action</th>{% endif %}</tr></thead><tbody>
+{% for p in penalties %}<tr><td>{{ p.vehicle|default:'-' }}{% if can_issue_penalty %}<br><small>{% if p.vehicle %}{{ p.vehicle.user.get_full_name|default:p.vehicle.user.username }}{% elif p.booking %}{{ p.booking.user.get_full_name|default:p.booking.user.username }}{% else %}-{% endif %}</small>{% endif %}</td><td>{% if p.booking %}<a href="{% url 'booking_detail' p.booking.pk %}">#{{ p.booking.pk }}</a>{% else %}-{% endif %}</td><td>{{ p.reason }}</td><td>INR {{ p.amount }}</td><td><span class="badge {% if p.status == 'PAID' %}text-bg-success{% else %}text-bg-warning{% endif %}">{{ p.get_status_display }}</span></td><td>{{ p.created_at|date:'d M Y, h:i A' }}</td>
+{% if can_record_payment %}<td>{% if p.status == 'PENDING' %}<form method="post">{% csrf_token %}<input type="hidden" name="action" value="mark_paid"><input type="hidden" name="penalty_id" value="{{ p.pk }}"><button class="btn btn-outline-primary btn-sm" type="submit">Mark paid</button></form>{% else %}Payment recorded{% endif %}</td>{% endif %}</tr>
+{% empty %}<tr><td colspan="7" class="text-center py-4">No penalties found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

@@ -1,0 +1,175 @@
+Smart Campus Parking Management System - COMPLETE TESTING REPORT
+============================================================
+Date: 26 September 2026
+Scope: current local application, source/template validation, dependency consistency,
+backend regressions and Chrome workflows. This is not a production certification.
+
+1. FINAL RESULT
+49/49 Django regression tests passed; 7/7 audit commands passed.
+Focused availability browser tests and full application browser workflows passed.
+No pending schema migration detected. No installed dependency conflicts reported.
+
+2. ENVIRONMENT
+Python: 3.14.3
+Platform: Windows-10-10.0.19045-SP0
+Django: 6.1.1
+reportlab: 5.0.1
+django-unfold: 0.105.0
+playwright: 1.63.0
+pypdf: 6.19.0
+Database: SQLite; timezone: Asia/Kolkata (IST).
+Browser: installed Google Chrome, launched headlessly through Playwright.
+
+3. EXECUTED COMMANDS AND EVIDENCE
+PASS | django-check | 1.461 seconds
+  Command: .venv\Scripts\python.exe manage.py check
+  Started UTC: 2026-09-26T04:02:34.971066+00:00
+  Exit code: 0
+  Evidence: .artifacts/audit/django-check.txt
+PASS | migration-check | 1.508 seconds
+  Command: .venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+  Started UTC: 2026-09-26T04:02:36.433329+00:00
+  Exit code: 0
+  Evidence: .artifacts/audit/migration-check.txt
+PASS | dependency-check | 1.985 seconds
+  Command: .venv\Scripts\python.exe -m pip check
+  Started UTC: 2026-09-26T04:02:37.942531+00:00
+  Exit code: 0
+  Evidence: .artifacts/audit/dependency-check.txt
+PASS | source-template-check | 1.54 seconds
+  Command: .venv\Scripts\python.exe scripts/verify_source.py
+  Started UTC: 2026-09-26T04:02:39.929235+00:00
+  Exit code: 0
+  Evidence: .artifacts/audit/source-template-check.txt
+PASS | backend-tests | 29.826 seconds
+  Command: .venv\Scripts\python.exe manage.py test parking --noinput --verbosity 2
+  Started UTC: 2026-09-26T04:02:41.470653+00:00
+  Exit code: 0
+  Evidence: .artifacts/audit/backend-tests.txt
+PASS | booking-browser-tests | 5.153 seconds
+  Command: .venv\Scripts\python.exe scripts/verify_booking_ui.py
+  Started UTC: 2026-09-26T04:03:11.297867+00:00
+  Exit code: 0
+  Evidence: .artifacts/audit/booking-browser-tests.txt
+PASS | full-browser-tests | 43.198 seconds
+  Command: .venv\Scripts\python.exe scripts/verify_ui.py
+  Started UTC: 2026-09-26T04:03:16.452725+00:00
+  Exit code: 0
+  Evidence: .artifacts/audit/full-browser-tests.txt
+
+4. BACKEND TEST COVERAGE
+ParkingFlowTests (19): booking overlaps/adjacency, owner validation, cancellation,
+API validation/authentication, CSRF, role access, registration, staff manual
+booking, private history, gate entry/exit and role page rendering.
+SlipAndRecoveryTests (13): PDF contents/privacy/cancelled status/download links;
+reset-email privacy, reset/reuse/expiry, password strength, throttling, inactive
+accounts, delivery errors, authentication screens and recovery CSRF.
+RoleDashboardTests (7): site counts/charts, private customer data, staff queues,
+active-booking priority, empty states and search prefill.
+AuditRegressionTests (10): approval/account eligibility at gate, account directory
+filtering, consistent report count, booking-reference search/privacy, superuser
+booking rejection, fee rounding/idempotence, checkout after revoked approval,
+and required staff vehicle number.
+
+Individual regression methods (all passed in the final backend run):
+  PASS ParkingFlowTests.test_profiles_are_created
+  PASS ParkingFlowTests.test_customer_booking_and_adjacent_booking
+  PASS ParkingFlowTests.test_overlap_rejected
+  PASS ParkingFlowTests.test_customer_overlap_across_slots_rejected
+  PASS ParkingFlowTests.test_foreign_vehicle_rejected
+  PASS ParkingFlowTests.test_past_and_invalid_time_rejected
+  PASS ParkingFlowTests.test_future_booking_does_not_block_current_availability
+  PASS ParkingFlowTests.test_cancel_releases_slot_and_protects_owner
+  PASS ParkingFlowTests.test_staff_can_book_new_customer_vehicle
+  PASS ParkingFlowTests.test_staff_manual_booking_validates_customer_and_vehicle_owner
+  PASS ParkingFlowTests.test_staff_can_type_existing_vehicle_number
+  PASS ParkingFlowTests.test_role_access
+  PASS ParkingFlowTests.test_all_role_pages_render
+  PASS ParkingFlowTests.test_api_validation_and_login
+  PASS ParkingFlowTests.test_history_is_private
+  PASS ParkingFlowTests.test_staff_cannot_create_staff_account
+  PASS ParkingFlowTests.test_registration_cannot_escalate_role
+  PASS ParkingFlowTests.test_gate_checks_booking_window_and_prevents_duplicate_entry
+  PASS ParkingFlowTests.test_csrf_required
+  PASS SlipAndRecoveryTests.test_pdf_contains_booking_fields_on_one_page
+  PASS SlipAndRecoveryTests.test_slip_and_detail_are_private
+  PASS SlipAndRecoveryTests.test_cancelled_pdf_is_not_valid_for_entry
+  PASS SlipAndRecoveryTests.test_download_link_on_history_and_detail
+  PASS SlipAndRecoveryTests.test_password_reset_email_and_account_privacy
+  PASS SlipAndRecoveryTests.test_reset_link_changes_password_and_cannot_be_reused
+  PASS SlipAndRecoveryTests.test_expired_link_and_bad_token_are_rejected
+  PASS SlipAndRecoveryTests.test_weak_password_is_rejected
+  PASS SlipAndRecoveryTests.test_reset_requests_are_throttled
+  PASS SlipAndRecoveryTests.test_inactive_account_receives_no_reset
+  PASS SlipAndRecoveryTests.test_email_failure_does_not_crash_or_expose_account
+  PASS SlipAndRecoveryTests.test_authentication_screens_render_and_use_local_styles
+  PASS SlipAndRecoveryTests.test_forgot_password_requires_csrf
+  PASS RoleDashboardTests.test_admin_counts_chart_and_role_sections
+  PASS RoleDashboardTests.test_customer_data_remains_private_and_next_booking_is_correct
+  PASS RoleDashboardTests.test_staff_queue_excludes_expired_and_future_day_reservations
+  PASS RoleDashboardTests.test_active_booking_takes_priority_on_customer_dashboard
+  PASS RoleDashboardTests.test_customer_empty_upcoming_state
+  PASS RoleDashboardTests.test_dashboard_search_prefills_booking_form
+  PASS RoleDashboardTests.test_admin_empty_parking_layout
+  PASS AuditRegressionTests.test_unapproved_vehicle_cannot_enter
+  PASS AuditRegressionTests.test_inactive_customer_cannot_enter
+  PASS AuditRegressionTests.test_directory_excludes_superusers_and_inactive_accounts
+  PASS AuditRegressionTests.test_report_customer_count_matches_dashboard
+  PASS AuditRegressionTests.test_booking_reference_search_finds_booking
+  PASS AuditRegressionTests.test_booking_reference_search_keeps_owner_scope
+  PASS AuditRegressionTests.test_staff_cannot_book_for_superuser_with_default_profile
+  PASS AuditRegressionTests.test_late_checkout_rounds_up_and_cannot_charge_twice
+  PASS AuditRegressionTests.test_withdrawn_approval_does_not_prevent_checkout
+  PASS AuditRegressionTests.test_staff_booking_requires_vehicle_number
+
+5. BROWSER COVERAGE
+Full application test uses an isolated temporary SQLite database and local WSGI
+server; recovery email goes to an in-memory outbox. No external email is sent.
+- Password visibility toggle, reset-email link, new password and subsequent login.
+- Customer dashboard search carries selected date/times into booking form.
+- Customer booking, available slot selection, confirmation and PDF download.
+- Admin, staff and customer dashboards at 1440px, 900px and 390px widths.
+- Sidebar containment and vertical menu placement at 992px, 1440px and 1920px.
+- Admin slots, people, layout management, reports, penalties and vehicles pages
+  at desktop and 390px mobile widths, including overflow assertions.
+- Staff checkout and manual username/vehicle booking confirmed on mobile.
+- Mobile offcanvas navigation, booking detail and authentication screens.
+- JavaScript page-error collection remained empty.
+Focused mocked-API test:
+- Clear an entered time: stale tiles/options disappear; submit becomes disabled.
+- API returns HTTP 500: stale selection is discarded; submit stays disabled.
+- API recovers: availability and submission become usable again.
+
+Browser evidence: .artifacts/audit/full-browser-tests.txt and
+.artifacts/audit/booking-browser-tests.txt.
+Screenshots and sample PDF: .artifacts/ui/.
+
+6. SOURCE AND CONFIGURATION CHECKS
+PASS: 31 Python files and 31 Django templates compile.
+Django system check reported no issues.
+makemigrations --check --dry-run reported no changes.
+pip check reported no broken requirements.
+Comment-only Python edits are additionally compared by AST against the saved
+source snapshot; vendor assets remain byte-identical. See artifact-integrity.txt.
+
+7. BEFORE/AFTER BUG REPRODUCTION
+The original 39-test suite and original browser script passed before the audit.
+New audit tests exposed 6 failing backend cases (7 assertion failures because
+booking-reference search checks two formats). The other 4 audit cases passed.
+The focused browser check failed because clearing a time left one stale tile.
+After fixes: all 49 backend tests and both browser scripts pass.
+Before-fix logs: .artifacts/audit/regressions-before.txt and frontend-before.txt.
+
+8. LIMITS / NOT TESTED
+No statement of 100% line/branch coverage is made; no coverage tool was run.
+No live SMTP delivery, production hosting, load/stress/concurrent-client test,
+non-Chrome browser matrix, physical gate hardware or payment integration test.
+No full accessibility audit or manual pixel-by-pixel visual review was performed.
+DOCX packaging/XML is validated; Word/LibreOffice visual pagination was not tested.
+Application remains configured for local development (see project documentation).
+Passing these checks does not prove absence of all undiscovered bugs.
+
+9. RERUN
+.venv\Scripts\python.exe scripts/run_checks.py
+The runner rewrites per-check logs and check-results.json with the latest results.
+This report describes the run and timestamps listed above.
